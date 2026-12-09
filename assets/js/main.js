@@ -89,7 +89,7 @@
     if (bar) bar.setAttribute('aria-valuenow', String(pct));
     if (leftEl) {
       const days = Math.ceil((end - now) / 86400000);
-      leftEl.textContent = days > 1 ? `Még ${days} nap` : days === 1 ? 'Ma van az utolsó nap' : 'A jelentkezés lezárult';
+      leftEl.textContent = days > 1 ? `Már csak ${days} nap` : days === 1 ? 'Ma van az utolsó nap' : 'A jelentkezés lezárult';
     }
   }
 

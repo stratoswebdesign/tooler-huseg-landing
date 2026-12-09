@@ -127,4 +127,4 @@ Az arculat az élő oldalról és a TOOLER logóból jön: `#173036` mélytürki
 - Nincs külső JS könyvtár; CSS ~20 KB, JS ~5 KB tömörítés nélkül.
 
 ## Határidő-sáv (2026-12-09)
-A fogaskerekes/kör alakú határidő-bélyegzőt Artúr elvetette. Helyette a Feltételek szekció tetején teljes szélességű, dísz és forgatás nélküli sor: balra „Jelentkezési határidő” címke, jobbra Open Sans 800 dátum, alatta zöld hajszálvonal, amelynek hossza a hátralévő idő aránya (kezdet: `data-deadline-start`, vége: `data-deadline`; mindkettő `data-todo`, a Megrendelőtől kell). Alatta „Még X nap” szöveg (JS).
+A fogaskerekes/kör alakú határidő-bélyegzőt Artúr elvetette. Helyette a Feltételek szekció tetején teljes szélességű, dísz és forgatás nélküli sor: balra „Jelentkezési határidő” címke, jobbra Open Sans 800 dátum, alatta zöld hajszálvonal, amelynek hossza a hátralévő idő aránya (kezdet: `data-deadline-start`, vége: `data-deadline`; mindkettő `data-todo`, a Megrendelőtől kell). Alatta „Már csak X nap” szöveg (JS).
