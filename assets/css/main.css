@@ -441,3 +441,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 899px) { .final::before { background: linear-gradient(180deg, rgba(23, 48, 54, .93), rgba(23, 48, 54, .9)), url("../img/photos/final-esztergalas-960.webp") center / cover no-repeat; } }
 .final .wrap { position: relative; }
 .final__ghost { display: none; }
+
+/* ---------- 25. Hero: a nyitóképernyő ~95%-a minden eszközön; GranTOOL-zöld gombok ---------- */
+.hero { min-height: 95vh; min-height: 95svh; justify-content: center; }
+.hero .wrap { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.hero .btn--primary { --btn-bg: var(--c-lime-500); --btn-bd: var(--c-lime-500); --btn-fg: var(--c-ink-900); }
+.hero .btn--primary:hover { --btn-bg: #5cbf1c; --btn-bd: #5cbf1c; box-shadow: 0 12px 28px -12px rgba(107, 212, 37, .7); }
+.hero .btn--line { border-bottom-color: var(--c-lime-500); }
+.hero .btn--line:hover { color: var(--c-lime-500); }
