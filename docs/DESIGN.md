@@ -1,5 +1,29 @@
 # Design döntések – „Precíziós” vonal
 
+## v2 (2026-12-09): merészebb, szerkesztőségi kompozíció
+
+Visszajelzés az első verzióra: „túl biztonságos, AI-elrendezés”. A v1 a szokásos sémát követte (középre zárt cím + egyforma kártyák rácsa minden szekcióban). A v2 ezt szerkezetileg töri meg:
+
+| Szekció | v1 | v2 |
+|---|---|---|
+| Hero | bal szöveg + jobb kártya | plakátcím 3 eltolt sorban, kifutó körvonalas „2%”, függőleges margócímke, úszó adatlap |
+| Számok | 6 egyforma statcella | egy óriás 250+ balra, a többi hajszálvonalas listában jobbra |
+| Kinek szól | 3 kártya | indexsorok óriás szerepnévvel, lépcsőzetes eltolással, hoverre invertál |
+| Jutalmak | 4 egyforma kártya | aszimmetrikus bento: lime fődíj csempe (2%) 7 hasábon, szellemszámok, „SZAKÉRTŐ” kifutó szó |
+| Hogyan működik | 3 kártya | ragadós plakátcím balra, lépcsőző körvonalas számok jobbra |
+| Idővonal | pontok egy vonalon | teljes szélességű sáv óriás szavakkal, a cél (2%) lime oszlop |
+| Vélemények | 3 kártya | egy óriás idézet + kifutó idézőjel, két kisebb alatta |
+| CTA sáv | doboz gombbal | az egész lime sáv egy link: „LÉPJ BE →” plakátméretben |
+| Feltételek | 3 középre zárt doboz | három óriás kijelentés lépcsőzetesen + elforgatott határidő-bélyegző |
+| GYIK | középre zárt kártyák | ragadós óriás „GYIK” balra, számozott vonalas lista jobbra |
+
+Új eszközök: Big Shoulders Display (ipari kondenzált óriásbetű), `--fs-mega`/`--fs-ultra` lépték, körvonalas (`-webkit-text-stroke`) display, 0 px sarkok, kemény eltolt árnyék a gombokon, ferde futószalag.
+A tartalom, a CTA-stratégia, a követés és a feltételezések nem változtak.
+
+---
+
+## v1 – kiinduló döntések
+
 ## Kiindulás
 
 Az ajánlat (GT-2026-11) helyzetértékelése szerint a régi oldal **tartalmilag erős** (konkrét számok, jól átgondolt jutalmak, részletes GYIK), de a megvalósítás visszafogja a csatlakozást:

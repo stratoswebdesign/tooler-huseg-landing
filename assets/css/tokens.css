@@ -1,6 +1,6 @@
 /* ==========================================================================
    TOOLER Hűségprogram – Design tokenek
-   "Precíziós" design vonal · Stratos Webdesign · 2026
+   "Precíziós" design vonal · v2 (szerkesztőségi, merész kompozíció) · Stratos Webdesign · 2026
    Minden szín, méret, betű és árnyék innen jön: a komponensek csak
    ezekre a változókra hivatkoznak. Arculati módosítás = csak ezt a fájlt
    kell szerkeszteni.
@@ -59,6 +59,8 @@
      Hanken Grotesk: folyószöveg – jól olvasható, semleges
      JetBrains Mono: technikai címkék, számok – a CNC/műszaki rajz hangulat */
   --font-display: "Montserrat", system-ui, sans-serif;
+  /* Big Shoulders Display: ipari, kondenzált óriásbetű – számok, plakátszavak */
+  --font-giant: "Big Shoulders Display", "Montserrat", Impact, sans-serif;
   --font-body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
@@ -71,6 +73,10 @@
   --fs-2xl:  clamp(1.625rem, 1.3rem + 1.4vw, 2.5rem);
   --fs-3xl:  clamp(2.125rem, 1.5rem + 2.8vw, 3.75rem);
   --fs-stat: clamp(2.25rem, 1.7rem + 2.4vw, 3.5rem);
+  /* Plakátlépték – a merész kompozíció alapja */
+  --fs-4xl:  clamp(2.75rem, 1.2rem + 6.6vw, 7.5rem);    /* hero/szekciócím */
+  --fs-mega: clamp(6rem, 2rem + 17vw, 17rem);          /* óriásszámok */
+  --fs-ultra: clamp(9rem, 2rem + 34vw, 34rem);         /* kifutó háttérszám */
 
   --fw-regular: 400;
   --fw-medium: 500;
@@ -79,11 +85,13 @@
   --fw-black: 800;
 
   --lh-tight: 1.08;
+  --lh-poster: .86;
   --lh-snug: 1.25;
   --lh-body: 1.6;
 
   --tracking-label: .14em;
   --tracking-tight: -.02em;
+  --tracking-poster: -.045em;
 
   /* ---- Térköz (4px alap) ---- */
   --sp-1: .25rem;  --sp-2: .5rem;   --sp-3: .75rem;  --sp-4: 1rem;
@@ -119,6 +127,9 @@
   /* ---- Rétegek ---- */
   --z-header: 50;
   --z-sticky-cta: 60;
+
+  /* ---- Körvonalas betű (outline display) ---- */
+  --stroke-w: clamp(1px, .12vw, 2px);
 
   /* ---- Műszaki rács (blueprint háttérminta) ---- */
   --grid-line: rgba(83, 209, 237, .08);

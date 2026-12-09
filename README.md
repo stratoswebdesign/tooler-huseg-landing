@@ -1,4 +1,4 @@
-# TOOLER Hűségprogram landing – „Precíziós” design vonal
+# TOOLER Hűségprogram landing – „Precíziós” design vonal (v2: szerkesztőségi, merész kompozíció)
 
 A **huseg.tooler.com** hűségprogram landing oldal teljes újratervezése a GT-2026-11 számú árajánlat alapján (Megrendelő: GranTOOL Kft. / TOOLER, elfogadva: 2026. 12. 01.).
 Készítette: Stratos Webdesign.
@@ -10,6 +10,7 @@ Készítette: Stratos Webdesign.
 | `index.html` | A landing oldal – teljes struktúra, átdolgozott szöveg, SEO, OG, strukturált adat |
 | `design-system.html` | Élő styleguide: színek, tipográfia, térköz, komponensek, szabályok |
 | `assets/css/tokens.css` | **Design tokenek** – minden szín, méret, betű, árnyék itt él |
+| `assets/css/fonts.css` + `assets/fonts/` | Önkiszolgált betűk (Big Shoulders Display, Montserrat, Hanken Grotesk, JetBrains Mono – SIL OFL), külső kérés nélkül |
 | `assets/css/main.css` | Alap, komponensek, szekciók (csak tokeneket használ) |
 | `assets/js/main.js` | CTA URL + UTM, GA4/Meta események, számlálók, visszaszámláló, GYIK, mobil sticky CTA |
 | `assets/img/` | Favicon; ide kerül a logó, OG-kép és a fotók |
@@ -48,7 +49,6 @@ Az ajánlat szerint a jövő évi feltételeket és friss számokat a Megrendel�
 - [ ] Fotók WebP-ben, max. 1600 px, beszédes `alt` szöveggel
 - [ ] GA4 (`gtag.js`) és Meta Pixel snippet a `<head>`-be a meglévő fiókazonosítókkal, a tooler.com sütikezelőjéhez igazítva
 - [ ] GA4-ben a `join_click` esemény kulcseseménnyé (konverzió) jelölése
-- [ ] Betűk self-hostolása (opcionális, GDPR/teljesítmény)
 - [ ] `robots`: index, follow – a régi noindex NE kerüljön át
 - [ ] Böngésző- és eszközteszt (Chrome, Safari iOS, Firefox, Edge; 360/768/1280/1920 px)
 - [ ] Lighthouse: cél 95+ Performance / 100 Accessibility / 100 SEO

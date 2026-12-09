@@ -24,9 +24,10 @@
 
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 
-  <!-- Betűk: Bunny Fonts (GDPR-barát Google Fonts tükör). Élesítéskor önkiszolgálásra (self-host) cserélhető. -->
-  <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
-  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=montserrat:600,700,800|hanken-grotesk:400,500,600,700|jetbrains-mono:400,500,700&display=swap">
+  <!-- Betűk: önkiszolgált woff2 (assets/fonts), külső kérés nélkül. -->
+  <link rel="preload" href="assets/fonts/big-shoulders-display-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/montserrat-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/fonts.css">
 
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/main.css">
@@ -59,17 +60,17 @@
 <body>
 <a class="skip-link" href="#tartalom">Ugrás a tartalomra</a>
 
-<!-- ============ HEADER ============ -->
+<!-- ============ HEADER (a hero fölött úszik) ============ -->
 <header class="site-header">
-  <div class="container site-header__inner">
+  <div class="wrap site-header__inner">
     <a class="brand" href="https://tooler.com/" aria-label="TOOLER – vissza a webáruházba">
-      <!-- TODO: a hivatalos logó (tooler_vil_kek_logo.svg) ide kerül: assets/img/tooler-logo.svg -->
+      <!-- TODO: hivatalos logó (tooler_vil_kek_logo.svg) → assets/img/tooler-logo.svg -->
       <span class="brand__wordmark">TOOLER</span>
-      <span class="brand__tag">Hűségprogram <span data-todo>2027</span></span>
+      <span class="brand__tag">/ Hűségprogram <span data-todo>2027</span></span>
     </a>
     <nav class="site-nav" aria-label="Oldalon belüli navigáció">
       <a href="#jutalmak">Jutalmak</a>
-      <a href="#hogyan-mukodik">Hogyan működik?</a>
+      <a href="#hogyan-mukodik">Működés</a>
       <a href="#feltetelek">Feltételek</a>
       <a href="#gyik">GYIK</a>
     </nav>
@@ -80,334 +81,318 @@
 <main id="tartalom">
 
   <!-- ============ HERO ============ -->
-  <section class="section section--blueprint hero" aria-labelledby="hero-title">
-    <div class="container hero__grid">
-      <div>
-        <span class="chip chip--dark chip--live"><span>Nyitva a jelentkezés · <span data-todo>2027. január 31-ig</span></span></span>
-        <h1 id="hero-title" class="reveal">Vásárolj havonta egyszer.<br><span class="hl">Mi egész évben jutalmazunk.</span></h1>
-        <p class="hero__lead reveal">A GranTOOL Hűségprogramban <strong>minden évközi kedvezmény a tiéd</strong>, kapsz <strong>3 garantált ajándékot</strong>, év végén pedig az éves vásárlásaid <strong>2%-át szerszámbónuszként</strong> visszaadjuk. Ingyenes, és évente csak egyszer lehet csatlakozni.</p>
-        <div class="hero__actions reveal">
-          <a class="btn btn--primary btn--lg" href="https://tooler.com/landing/husegprogram-2027" data-cta="hero">
-            Csatlakozom a programhoz
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-          <a class="btn btn--ghost btn--lg" href="#hogyan-mukodik">Hogyan működik?</a>
-        </div>
-        <ul class="hero__trust reveal">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Teljesen ingyenes</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Nincs minimum rendelési érték</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Telefonos és webshopos rendelés is számít</li>
-        </ul>
+  <section class="sec sec--ink blueprint hero" aria-labelledby="hero-title">
+    <div class="giant hero__ultra" aria-hidden="true">2<span>%</span></div>
+    <span class="vlabel" aria-hidden="true">GranTOOL · Hűségprogram · <span data-todo>2027</span> · Győr</span>
+
+    <div class="wrap">
+      <div class="hero__kicker">
+        <span class="live">Nyitva a jelentkezés</span>
+        <span class="label"><b>Határidő</b> <span data-todo>2027. 01. 31.</span></span>
       </div>
 
-      <aside class="spec-card reveal" aria-label="A program röviden">
-        <i class="tick tick--tl"></i><i class="tick tick--tr"></i><i class="tick tick--bl"></i><i class="tick tick--br"></i>
-        <div class="spec-card__head"><span>Adatlap · HP-<span data-todo>2027</span></span><span>GranTOOL</span></div>
-        <div class="spec-card__big">2<span>%</span></div>
-        <p class="spec-card__caption">év végi szerszámbónusz az éves nettó vásárlásaid után</p>
-        <dl class="spec-card__rows">
-          <div class="spec-row"><dt>Exkluzív kedvezmény</dt><dd>20+ / év</dd></div>
-          <div class="spec-row"><dt>Garantált ajándék</dt><dd>3 db</dd></div>
-          <div class="spec-row"><dt>Belépési díj</dt><dd>0 Ft</dd></div>
-          <div class="spec-row"><dt>Feltétel</dt><dd>1 vásárlás / hó</dd></div>
-        </dl>
-        <div class="countdown" data-countdown="2027-01-31T23:59:59+01:00" data-todo aria-live="off">
-          <div class="countdown__cell"><span class="countdown__num" data-unit="d">--</span><span class="countdown__lbl">nap</span></div>
-          <div class="countdown__cell"><span class="countdown__num" data-unit="h">--</span><span class="countdown__lbl">óra</span></div>
-          <div class="countdown__cell"><span class="countdown__num" data-unit="m">--</span><span class="countdown__lbl">perc</span></div>
-          <div class="countdown__cell"><span class="countdown__num" data-unit="s">--</span><span class="countdown__lbl">mp</span></div>
+      <div class="grid12">
+        <h1 id="hero-title" class="reveal-x">
+          <span class="l1">Vásárolj havonta</span>
+          <span class="l2">egyszer.</span>
+          <span class="l3">Mi egész évben jutalmazunk.</span>
+        </h1>
+      </div>
+
+      <div class="grid12 hero__foot">
+        <p class="hero__lead reveal">Minden évközi kedvezmény, <strong>3 garantált ajándék</strong>, év végén pedig a vásárlásaid <strong>2%-a szerszámbónuszként</strong> vissza. Ingyenes, és évente csak egyszer nyílik.</p>
+        <div class="hero__cta reveal">
+          <a class="btn btn--primary btn--xl" href="https://tooler.com/landing/husegprogram-2027" data-cta="hero">
+            Csatlakozom
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn--line" href="#hogyan-mukodik">Hogyan működik?</a>
         </div>
-      </aside>
+        <aside class="spec reveal" aria-label="A program röviden">
+          <div class="spec__head"><span>Adatlap · HP-<span data-todo>27</span></span><span>v1</span></div>
+          <dl>
+            <div class="spec__row"><dt>Bónusz</dt><dd>2% / év</dd></div>
+            <div class="spec__row"><dt>Kedvezmény</dt><dd>20+ / év</dd></div>
+            <div class="spec__row"><dt>Ajándék</dt><dd>3 db</dd></div>
+            <div class="spec__row"><dt>Belépési díj</dt><dd>0 Ft</dd></div>
+            <div class="spec__row"><dt>Feltétel</dt><dd>1 vásárlás / hó</dd></div>
+          </dl>
+          <div class="countdown" data-countdown="2027-01-31T23:59:59+01:00" data-todo aria-label="Hátralévő idő a jelentkezési határidőig">
+            <div class="countdown__cell"><span class="countdown__num" data-unit="d">--</span><span class="countdown__lbl">nap</span></div>
+            <div class="countdown__cell"><span class="countdown__num" data-unit="h">--</span><span class="countdown__lbl">óra</span></div>
+            <div class="countdown__cell"><span class="countdown__num" data-unit="m">--</span><span class="countdown__lbl">perc</span></div>
+            <div class="countdown__cell"><span class="countdown__num" data-unit="s">--</span><span class="countdown__lbl">mp</span></div>
+          </div>
+        </aside>
+      </div>
     </div>
   </section>
 
-  <!-- ============ STATISZTIKA ============ -->
-  <section class="stats" aria-label="A program számokban">
-    <div class="container">
-      <div class="stats__grid">
-        <div class="stat"><div class="stat__value"><span data-count="2">2</span><small>%</small></div><p class="stat__label">év végi, levásárolható bónusz</p></div>
-        <div class="stat"><div class="stat__value"><span data-count="3">3</span><small>×</small></div><p class="stat__label">garantált ajándék az év során</p></div>
-        <div class="stat"><div class="stat__value"><span data-count="20">20</span><small>+</small></div><p class="stat__label">exkluzív kedvezmény évente</p></div>
-        <div class="stat" data-todo><div class="stat__value"><span data-count="250">250</span><small>+</small></div><p class="stat__label">csatlakozott partner 2025-ben</p></div>
-        <div class="stat" data-todo><div class="stat__value"><span data-count="1000" data-format="thousands">1 000</span><small>+</small></div><p class="stat__label">beváltott hűségkupon 2025-ben</p></div>
-        <div class="stat" data-todo><div class="stat__value"><span data-count="25">25</span><small>M Ft+</small></div><p class="stat__label">megtakarítás a partnereknél</p></div>
+  <!-- ============ FERDE FUTÓSZALAG ============ -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <span class="ticker__item">2% év végi bónusz</span><span class="ticker__item">3 garantált ajándék</span><span class="ticker__item">20+ exkluzív kedvezmény</span><span class="ticker__item">0 Ft belépés</span><span class="ticker__item">1 vásárlás / hó</span><span class="ticker__item">Nincs minimum rendelés</span>
+      <span class="ticker__item">2% év végi bónusz</span><span class="ticker__item">3 garantált ajándék</span><span class="ticker__item">20+ exkluzív kedvezmény</span><span class="ticker__item">0 Ft belépés</span><span class="ticker__item">1 vásárlás / hó</span><span class="ticker__item">Nincs minimum rendelés</span>
+    </div>
+  </div>
+
+  <!-- ============ SZÁMOK ============ -->
+  <section class="sec numbers" aria-labelledby="szamok-title">
+    <div class="wrap grid12">
+      <div class="numbers__hero reveal" data-todo>
+        <span class="label"><b>01</b> A program számokban · 2025</span>
+        <p class="giant" id="szamok-title" style="margin-top: var(--sp-6);"><span data-count="250">250</span><small>+</small></p>
+        <p>partnercég választotta a hűségprogramot 2025-ben.</p>
+      </div>
+      <div class="numbers__list" data-todo>
+        <div class="numrow reveal"><span class="numrow__v"><span data-count="1000" data-format="thousands">1 000</span><small>+</small></span><span class="numrow__l">beváltott hűségkupon 2025-ben</span></div>
+        <div class="numrow reveal"><span class="numrow__v"><span data-count="25">25</span><small> M Ft+</small></span><span class="numrow__l">összes megtakarítás a partnereknél</span></div>
+        <div class="numrow reveal"><span class="numrow__v"><span data-count="20">20</span><small>+</small></span><span class="numrow__l">exkluzív kedvezmény egy évben</span></div>
+        <div class="numrow reveal"><span class="numrow__v"><span data-count="3">3</span><small>×</small></span><span class="numrow__l">garantált ajándék a programban</span></div>
       </div>
     </div>
   </section>
 
   <!-- ============ KINEK SZÓL ============ -->
-  <section class="section" aria-labelledby="kinek-title">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Kinek szól?</span>
-        <h2 id="kinek-title">Árverseny, kiszámíthatatlan kedvezmények, kapkodó beszerzés? Ezt rendezzük.</h2>
-        <p>Nem bonyolult pontrendszer, hanem átlátható, egész évre szóló előny annak, aki rendszeresen nálunk szerzi be a szerszámait.</p>
+  <section class="sec" style="padding-top: 0;" aria-labelledby="kinek-title">
+    <div class="wrap">
+      <div class="grid12">
+        <div class="who__head">
+          <span class="label"><b>02</b> Kinek szól?</span>
+          <h2 id="kinek-title" class="poster">Árverseny helyett <em>egy átlátható év.</em></h2>
+        </div>
       </div>
-      <div class="grid grid--3">
-        <article class="card card--marked reveal">
-          <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21 7H6"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="18" cy="20.5" r="1.3"/></svg></div>
-          <p class="persona__role">Beszerzőknek</p>
-          <h3>Kiszámítható árak, gyors rendelés</h3>
-          <p>Átlátható költségek, havonta érkező exkluzív ajánlatok, és egy beszállító, akinél telefonon, e-mailben vagy webshopban is ugyanúgy számít minden rendelés.</p>
-          <p class="persona__quote">„Tudom, mire számíthatok – egész évben.”</p>
+      <div class="who__list">
+        <article class="who__row reveal">
+          <span class="who__idx">A /</span>
+          <h3 class="who__role">Beszerző</h3>
+          <div class="who__text">
+            <p>Kiszámítható árak, havonta érkező exkluzív ajánlatok, és minden csatornán leadott rendelés ugyanúgy számít.</p>
+            <q>Tudom, mire számíthatok – egész évben.</q>
+          </div>
         </article>
-        <article class="card card--marked reveal">
-          <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
-          <p class="persona__role">Cégvezetőknek</p>
-          <h3>Mérhető éves megtakarítás</h3>
-          <p>A kedvezmények és a 2% év végi bónusz előre tervezhető előnyt jelentenek – költségoptimalizálás külön tárgyalás és adminisztráció nélkül.</p>
-          <p class="persona__quote">„Ugyanazt vesszük, csak kevesebbért.”</p>
+        <article class="who__row reveal">
+          <span class="who__idx">B /</span>
+          <h3 class="who__role">Cégvezető</h3>
+          <div class="who__text">
+            <p>Előre tervezhető éves megtakarítás: kedvezmények és 2% bónusz külön tárgyalás és adminisztráció nélkül.</p>
+            <q>Ugyanazt vesszük, csak kevesebbért.</q>
+          </div>
         </article>
-        <article class="card card--marked reveal">
-          <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M1 12h4M19 12h4M4.2 19.8 7 17M17 7l2.8-2.8"/></svg></div>
-          <p class="persona__role">CNC-szakembereknek</p>
-          <h3>Szerszám és szaktudás egy helyen</h3>
-          <p>Folyamatos szerszámellátás, és mérnökökből, technológusokból álló csapat, aki segít a szerszámválasztásban és a megmunkálási kérdésekben.</p>
-          <p class="persona__quote">„Ha elakadok, van kit felhívni.”</p>
+        <article class="who__row reveal">
+          <span class="who__idx">C /</span>
+          <h3 class="who__role">CNC-s</h3>
+          <div class="who__text">
+            <p>Folyamatos szerszámellátás, és mérnökökből, technológusokból álló csapat, aki segít a szerszámválasztásban.</p>
+            <q>Ha elakadok, van kit felhívni.</q>
+          </div>
         </article>
       </div>
     </div>
   </section>
 
   <!-- ============ JUTALMAK ============ -->
-  <section class="section section--blueprint" id="jutalmak" aria-labelledby="jutalmak-title">
-    <div class="container">
-      <div class="section-head section-head--center">
-        <span class="eyebrow">Egy program, négy jutalom</span>
-        <h2 id="jutalmak-title">Ezzel díjazzuk a <span class="hl">hűségedet</span></h2>
-        <p>Minden jutalom automatikusan jár, amíg havonta legalább egyszer vásárolsz.</p>
+  <section class="sec sec--ink-deep blueprint" id="jutalmak" aria-labelledby="jutalmak-title">
+    <span class="vlabel" aria-hidden="true">03 · Jutalmak · 4 db</span>
+    <div class="wrap">
+      <div class="grid12">
+        <div class="rewards__head">
+          <span class="label"><b>03</b> Egy program, négy jutalom</span>
+          <h2 id="jutalmak-title" class="poster" style="margin-top: var(--sp-5);">Ezzel díjazzuk <em>a hűségedet.</em></h2>
+        </div>
       </div>
-      <div class="grid grid--4">
-        <article class="card card--dark reward reveal">
-          <span class="reward__num">01</span>
-          <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></div>
+      <div class="bento">
+        <article class="tile tile--main reveal">
+          <span class="label"><b>04</b> A fődíj</span>
+          <div>
+            <p class="giant" aria-hidden="true">2<small>%</small></p>
+            <h3 style="margin-top: var(--sp-6);">Év végi szerszámbónusz</h3>
+            <p>Az éves nettó vásárlásaid 2%-át visszaadjuk: <span data-todo>a következő vásárlásodból levonjuk, vagy online kuponként kapod meg</span>.</p>
+            <p class="tile__meta">Elszámolás: <span data-todo>2028. január</span></p>
+          </div>
+        </article>
+        <article class="tile tile--a reveal">
+          <span class="tile__ghost" aria-hidden="true">01</span>
           <h3>Exkluzív árak és havi kuponok</h3>
-          <p>Havonta általában két ajánlat, kizárólag a program tagjainak. Mindegyik egy hónapig érvényes.</p>
-          <p class="reward__meta">≈ 2 ajánlat / hónap</p>
+          <p>Havonta általában két ajánlat, csak tagoknak, egy hónapig érvényes.</p>
+          <p class="tile__meta">≈ 2 ajánlat / hó</p>
         </article>
-        <article class="card card--dark reward reveal">
-          <span class="reward__num">02</span>
-          <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18M12 8S10.5 3 7.5 3a2.5 2.5 0 0 0 0 5M12 8s1.5-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></div>
+        <article class="tile tile--b reveal">
+          <span class="tile__ghost" aria-hidden="true">02</span>
           <h3>3 garantált ajándék</h3>
-          <p>Év közben három értékes ajándék és meglepetések. <span data-todo>Két ajándékhónapban az ajándék webshopos rendeléshez jár.</span></p>
-          <p class="reward__meta">3 ajándék / év</p>
+          <p>Értékes ajándékok és meglepetések év közben. <span data-todo>Két ajándékhónapban az ajándék webshopos rendeléshez jár.</span></p>
+          <p class="tile__meta">3 ajándék / év</p>
         </article>
-        <article class="card card--dark reward reveal">
-          <span class="reward__num">03</span>
-          <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></div>
-          <h3>Személyre szabott szakmai támogatás</h3>
-          <p>Gyors válasz, segítség a szerszámválasztásban és technológiai tanácsadás a szakértői csapattól.</p>
-          <p class="reward__meta">Mérnök · technológus · értékesítő</p>
-        </article>
-        <article class="card card--dark reward reward--featured reveal">
-          <span class="reward__num">04</span>
-          <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></div>
-          <h3>2% év végi szerszámbónusz</h3>
-          <p>Az éves nettó vásárlásaid 2%-át visszaadjuk: <span data-todo>a következő vásárlásodból levonjuk, vagy online kuponként kapod meg</span>.</p>
-          <p class="reward__meta">Elszámolás: <span data-todo>2028. január</span></p>
+        <article class="tile tile--wide reveal">
+          <div>
+            <span class="label" style="color: var(--c-cyan-500);"><b>03</b> Szakmai támogatás</span>
+            <h3 style="margin-top: var(--sp-4);">Személyre szabott szakértői segítség</h3>
+            <p>Gyors válasz, szerszámválasztás és technológiai tanácsadás mérnökökből, technológusokból álló csapattól.</p>
+          </div>
+          <span class="tile__word" aria-hidden="true">Szakértő</span>
         </article>
       </div>
     </div>
   </section>
 
   <!-- ============ HOGYAN MŰKÖDIK ============ -->
-  <section class="section section--alt" id="hogyan-mukodik" aria-labelledby="hogyan-title">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Hogyan működik?</span>
-        <h2 id="hogyan-title">Három lépés, és egész évben nyersz</h2>
+  <section class="sec" id="hogyan-mukodik" aria-labelledby="hogyan-title">
+    <div class="wrap grid12">
+      <div class="how__head">
+        <span class="label"><b>04</b> Hogyan működik?</span>
+        <h2 id="hogyan-title" class="poster" style="margin-top: var(--sp-5);">Három lépés. <em>Egész évnyi előny.</em></h2>
       </div>
-      <ol class="steps">
-        <li class="step reveal">
-          <h3>Jelentkezz az űrlapon</h3>
-          <p>Pár perc az egész. A jelentkezés <span data-todo>2027. január 31-ig</span> nyitva – utána legközelebb csak egy év múlva lehet csatlakozni.</p>
+      <ol class="how__steps">
+        <li class="stair reveal">
+          <span class="stair__n" aria-hidden="true">1</span>
+          <div><h3>Jelentkezz</h3><p>Pár perces űrlap. Nyitva <span data-todo>2027. január 31-ig</span> – utána legközelebb egy év múlva.</p></div>
         </li>
-        <li class="step reveal">
-          <h3>Vásárolj havonta legalább egyszer</h3>
-          <p>Nincs minimum összeg. Telefonos, e-mailes, személyes és webshopos rendelés is számít – külön jelezned sem kell.</p>
+        <li class="stair reveal">
+          <span class="stair__n" aria-hidden="true">2</span>
+          <div><h3>Vásárolj havonta egyszer</h3><p>Nincs minimum összeg. Telefonos, e-mailes, személyes és webshopos rendelés is számít, külön jelezned sem kell.</p></div>
         </li>
-        <li class="step reveal">
-          <h3>Gyűjtsd a jutalmakat</h3>
-          <p>Kedvezmények és ajándékok egész évben, év végén pedig az éves nettó vásárlásod 2%-a visszajár.</p>
+        <li class="stair reveal">
+          <span class="stair__n" aria-hidden="true">3</span>
+          <div><h3>Gyűjtsd a jutalmakat</h3><p>Kedvezmények és ajándékok egész évben, a végén pedig a 2% visszajár.</p></div>
         </li>
       </ol>
-      <div class="rules">
-        <div class="note reveal">
-          <h3>Mi számít bele a 2%-ba?</h3>
-          <p>Minden nettó kosárérték, amit a program ideje alatt nálunk vásárolsz – csatornától függetlenül. Az összeg az éves végösszeghez adódik, és a következő évben 2%-át visszakapod.</p>
-        </div>
-        <div class="note note--warn reveal">
-          <h3>Mi történik, ha egy hónapban nem vásárolok?</h3>
-          <p>Ilyenkor kikerülsz a programból: a havi ajánlatok és az év végi bónusz megszűnik, vásárolni természetesen ugyanúgy tudsz. Újra csak a következő csatlakozási időszakban lehet belépni.</p>
-        </div>
+    </div>
+    <div class="wrap grid12 how__rules">
+      <div class="rulebox reveal">
+        <span class="label"><b>Szabály</b> Mi számít bele a 2%-ba?</span>
+        <p>Minden nettó kosárérték, amit a program ideje alatt nálunk vásárolsz, csatornától függetlenül. Az éves végösszeg 2%-át a következő évben visszakapod.</p>
+      </div>
+      <div class="rulebox rulebox--warn reveal">
+        <span class="label"><b>Figyelem</b> Kimaradt egy hónap?</span>
+        <p>Ilyenkor kikerülsz a programból: a havi ajánlatok és az év végi bónusz megszűnik. Vásárolni ugyanúgy tudsz, de újra csak a következő csatlakozási időszakban lehet belépni.</p>
       </div>
     </div>
   </section>
 
-  <!-- ============ IDŐVONAL ============ -->
-  <section class="section section--blueprint" aria-labelledby="ido-title">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">A program éve</span>
-        <h2 id="ido-title">Így néz ki a te éved a programban</h2>
-      </div>
-      <ol class="timeline" data-todo>
-        <li class="timeline__item reveal"><p class="timeline__date">2026. december</p><p class="timeline__title">Start</p><p class="timeline__text">Megnyílik a jelentkezés – január 31-ig lehet csatlakozni.</p></li>
-        <li class="timeline__item reveal"><p class="timeline__date">12 hónapon át</p><p class="timeline__title">Kedvezmények</p><p class="timeline__text">Havi ajánlatok és kuponok e-mailben, kizárólag tagoknak.</p></li>
-        <li class="timeline__item reveal"><p class="timeline__date">Év közben</p><p class="timeline__title">3 ajándék</p><p class="timeline__text">Garantált ajándékok és meglepetések a hűségedért.</p></li>
-        <li class="timeline__item reveal"><p class="timeline__date">2028. január</p><p class="timeline__title">2% bónusz</p><p class="timeline__text">Elszámoljuk és jóváírjuk az év végi szerszámbónuszt.</p></li>
-      </ol>
+  <!-- ============ A PROGRAM ÉVE ============ -->
+  <section class="sec sec--ink" aria-labelledby="ev-title" style="padding-bottom: 0;">
+    <div class="wrap year__head">
+      <span class="label"><b>05</b> A program éve</span>
+      <h2 id="ev-title" class="sr-only">A program menetrendje</h2>
     </div>
+    <ol class="year" data-todo>
+      <li class="year__col reveal"><span class="year__big">Dec.</span><div><p class="year__date">2026. december</p><p class="year__text">Megnyílik a jelentkezés, január 31-ig lehet csatlakozni.</p></div></li>
+      <li class="year__col reveal"><span class="year__big">12 hó</span><div><p class="year__date">Egész évben</p><p class="year__text">Havi ajánlatok és kuponok e-mailben, kizárólag tagoknak.</p></div></li>
+      <li class="year__col reveal"><span class="year__big">3×</span><div><p class="year__date">Év közben</p><p class="year__text">Garantált ajándékok és meglepetések a hűségedért.</p></div></li>
+      <li class="year__col year__col--goal reveal"><span class="year__big">2%</span><div><p class="year__date">2028. január</p><p class="year__text">Elszámoljuk és jóváírjuk az év végi szerszámbónuszt.</p></div></li>
+    </ol>
   </section>
 
   <!-- ============ VÉLEMÉNYEK ============ -->
-  <section class="section" aria-labelledby="velemeny-title">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Partnereink mondták</span>
-        <h2 id="velemeny-title">Akik már bent voltak a programban</h2>
-      </div>
-      <!-- TODO: a Megrendelőtől kapott, friss ügyfélvéleményekkel kell feltölteni
-           (ajánlat: „Amire szükségünk lesz”). Kitalált véleményt NEM teszünk élesbe. -->
-      <div class="grid grid--3">
-        <figure class="card quote reveal" data-todo>
-          <div class="quote__stars" aria-label="5 csillagból 5"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7z"/></svg></div>
-          <blockquote><p>[Ügyfélvélemény helye – pontos kiszolgálás, könnyen kezelhető webshop.]</p></blockquote>
-          <figcaption><span class="quote__avatar" aria-hidden="true">?</span><span><span class="quote__name">[Név]</span><br><span class="quote__role">[Beosztás, cég]</span></span></figcaption>
-        </figure>
-        <figure class="card quote reveal" data-todo>
-          <div class="quote__stars" aria-label="5 csillagból 5"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7z"/></svg></div>
-          <blockquote><p>[Ügyfélvélemény helye – jó ár-érték arány, hasznos kuponok.]</p></blockquote>
-          <figcaption><span class="quote__avatar" aria-hidden="true">?</span><span><span class="quote__name">[Név]</span><br><span class="quote__role">[Beosztás, cég]</span></span></figcaption>
-        </figure>
-        <figure class="card quote reveal" data-todo>
-          <div class="quote__stars" aria-label="5 csillagból 5"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7z"/></svg></div>
-          <blockquote><p>[Ügyfélvélemény helye – megtakarítás már az első hónaptól.]</p></blockquote>
-          <figcaption><span class="quote__avatar" aria-hidden="true">?</span><span><span class="quote__name">[Név]</span><br><span class="quote__role">[Beosztás, cég]</span></span></figcaption>
-        </figure>
+  <!-- TODO: valós, hozzájárulással közölhető ügyfélvélemények a Megrendelőtől. Kitalált véleményt NEM teszünk élesbe. -->
+  <section class="sec" aria-labelledby="velemeny-title">
+    <span class="voice__mark" aria-hidden="true">„</span>
+    <div class="wrap grid12">
+      <h2 id="velemeny-title" class="sr-only">Partnereink véleménye</h2>
+      <figure class="voice__main reveal" data-todo>
+        <span class="label"><b>06</b> Partnereink mondták</span>
+        <blockquote style="margin-top: var(--sp-6);"><p>[Kiemelt ügyfélvélemény helye – pl. megtakarítás már az első hónaptól.]</p></blockquote>
+        <figcaption class="voice__who">[Név] · [Beosztás], [Cég]</figcaption>
+      </figure>
+      <div class="voice__more">
+        <figure class="reveal" data-todo><blockquote><p>[Ügyfélvélemény – pontos kiszolgálás, könnyen kezelhető webshop.]</p></blockquote><figcaption class="voice__who">[Név] · [Cég]</figcaption></figure>
+        <figure class="reveal" data-todo><blockquote><p>[Ügyfélvélemény – jó ár-érték arány, hasznos kuponok.]</p></blockquote><figcaption class="voice__who">[Név] · [Cég]</figcaption></figure>
       </div>
     </div>
   </section>
 
-  <!-- ============ CTA SÁV (2. csatlakozási pont) ============ -->
-  <section class="container" aria-label="Csatlakozás">
-    <div class="cta-band reveal">
-      <div>
-        <h2>Magadra ismertél? <span class="hl-action">Lépj be most.</span></h2>
-        <p>Ingyenes, pár perc, és a <span data-todo>januári</span> ajánlatok már neked is járnak.</p>
-      </div>
-      <a class="btn btn--primary btn--lg" href="https://tooler.com/landing/husegprogram-2027" data-cta="mid">
-        Csatlakozom
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-    </div>
-  </section>
+  <!-- ============ CTA: az egész sáv egy gomb ============ -->
+  <a class="megacta" href="https://tooler.com/landing/husegprogram-2027" data-cta="mid">
+    <span class="wrap" style="display:block;">
+      <span class="megacta__top"><span>Magadra ismertél?</span><span>Ingyenes · pár perc</span></span>
+      <span class="megacta__word">Lépj be<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+      <span class="megacta__sub" style="display:block;">és a <span data-todo>januári</span> ajánlatok már neked is járnak.</span>
+    </span>
+  </a>
 
   <!-- ============ RÓLUNK ============ -->
-  <section class="section section--dark" style="margin-top: var(--section-y)" aria-labelledby="rolunk-title">
-    <div class="container about">
-      <div>
-        <span class="eyebrow">Kik vagyunk?</span>
-        <h2 id="rolunk-title" style="font-size: var(--fs-2xl); margin-top: var(--sp-3);">2006 óta a magyar gépipar szerszámbeszállítója</h2>
-        <p class="lead" style="margin-top: var(--sp-5); color: var(--c-ink-300);">A GranTOOL célja, hogy egyszerűbb legyen a szerszámválasztás és a beszerzés, a gyártás pedig költséghatékonyabb. A havi ajánlatokat mérnökök, technológusok és értékesítők állítják össze – olyan termékekre, amiket a partnereink tényleg használnak.</p>
-        <p style="margin-top: var(--sp-4); color: var(--c-ink-300);">Célunk, hogy a magyar szerszámpiac legkeresettebb, leginnovatívabb és legjobb közössége legyünk.</p>
-      </div>
-      <div class="about__facts">
-        <div class="fact reveal"><div class="fact__value">2006</div><p class="fact__label">óta a piacon</p></div>
-        <div class="fact reveal"><div class="fact__value">Győr</div><p class="fact__label">és Budapest</p></div>
-        <div class="fact reveal" data-todo><div class="fact__value">250+</div><p class="fact__label">hűségpartner 2025-ben</p></div>
-        <div class="fact reveal"><div class="fact__value">1 csapat</div><p class="fact__label">mérnök, technológus, értékesítő</p></div>
+  <section class="sec sec--ink-deep" aria-labelledby="rolunk-title">
+    <span class="giant about__ghost" aria-hidden="true">2006</span>
+    <div class="wrap grid12">
+      <div class="about__body reveal">
+        <span class="label"><b>07</b> Kik vagyunk?</span>
+        <h2 id="rolunk-title" class="poster" style="margin-top: var(--sp-5);">2006 óta a magyar gépipar <em>szerszám&shy;beszállítója.</em></h2>
+        <p>Célunk, hogy egyszerűbb legyen a szerszámválasztás és a beszerzés, a gyártás pedig költséghatékonyabb. A havi ajánlatokat mérnökök, technológusok és értékesítők állítják össze, olyan termékekre, amiket a partnereink tényleg használnak.</p>
+        <dl class="about__facts">
+          <div><dt>2006</dt><dd>óta a piacon</dd></div>
+          <div><dt>Győr</dt><dd>és Budapest</dd></div>
+          <div data-todo><dt>250+</dt><dd>hűségpartner 2025-ben</dd></div>
+          <div><dt>1 csapat</dt><dd>mérnök, technológus, értékesítő</dd></div>
+        </dl>
       </div>
     </div>
   </section>
 
   <!-- ============ FELTÉTELEK ============ -->
-  <section class="section section--alt" id="feltetelek" aria-labelledby="feltetel-title">
-    <div class="container">
-      <div class="section-head section-head--center">
-        <span class="eyebrow">Feltételek</span>
-        <h2 id="feltetel-title">Ingyenes. Egyetlen feltétellel.</h2>
-        <p>Nincs regisztrációs díj, tagdíj vagy rejtett költség. Az előnyök addig járnak, amíg a programban maradsz.</p>
-      </div>
-      <div class="terms">
-        <div class="term reveal"><div class="term__value">0 Ft</div><p class="term__label">belépési és tagdíj</p></div>
-        <div class="term reveal"><div class="term__value">1 / hó</div><p class="term__label">vásárlás – bármekkora összegben</p></div>
-        <div class="term reveal"><div class="term__value">Évente 1×</div><p class="term__label">nyílik a csatlakozás</p></div>
-      </div>
-      <div class="deadline reveal" data-todo>
-        <span>Jelentkezési határidő:</span>
-        <strong>2027. január 31.</strong>
-        <span>A 2026-os tagoknak is újra kell jelentkezniük.</span>
-      </div>
+  <section class="sec sec--paper" id="feltetelek" aria-labelledby="feltetel-title">
+    <div class="stamp" data-todo aria-label="Jelentkezési határidő: 2027. január 31.">
+      <span>Határidő<strong>01.31.</strong>2027</span>
+    </div>
+    <div class="wrap">
+      <div class="grid12"><div class="terms__head">
+        <span class="label"><b>08</b> Feltételek</span>
+        <h2 id="feltetel-title" class="poster" style="margin-top: var(--sp-5);">Ingyenes. <em>Egyetlen feltétellel.</em></h2>
+      </div></div>
+      <div class="state reveal"><span class="state__v">0 Ft</span><p class="state__t"><strong>Belépési és tagdíj.</strong> Nincs regisztrációs díj és rejtett költség.</p></div>
+      <div class="state state--2 reveal"><span class="state__v">1 / hó</span><p class="state__t"><strong>Ennyi vásárlás kell</strong> – bármekkora összegben. Az előnyök addig járnak, amíg a programban maradsz.</p></div>
+      <div class="state state--3 reveal"><span class="state__v">1× / év</span><p class="state__t"><strong>Ennyiszer nyílik a csatlakozás.</strong> <span data-todo>A 2026-os tagoknak is újra kell jelentkezniük.</span></p></div>
     </div>
   </section>
 
   <!-- ============ GYIK ============ -->
-  <section class="section" id="gyik" aria-labelledby="gyik-title">
-    <div class="container container--narrow">
-      <div class="section-head section-head--center">
-        <span class="eyebrow">GYIK</span>
-        <h2 id="gyik-title">Gyakori kérdések</h2>
+  <section class="sec" id="gyik" aria-labelledby="gyik-title">
+    <div class="wrap grid12">
+      <div class="faq__side">
+        <span class="label"><b>09</b> Gyakori kérdések</span>
+        <h2 id="gyik-title" class="giant" style="margin-top: var(--sp-5);">GYIK</h2>
+        <p>Nem találod a választ? Írj a <a href="mailto:webshop@tooler.com">webshop@tooler.com</a> címre, vagy hívj: <a href="tel:+3696528091">+36 96 528 091</a>.</p>
       </div>
       <div class="faq" data-faq>
-        <details>
-          <summary>Hogyan tudok csatlakozni?</summary>
-          <div class="faq__body"><p>A „Csatlakozom” gombra kattintva kitöltöd a rövid jelentkezési űrlapot a tooler.com-on. A jelentkezést e-mailben visszaigazoljuk.</p></div>
-        </details>
-        <details>
-          <summary>Mi az a szerszámbónusz, és hogyan kapom meg?</summary>
-          <div class="faq__body"><p>A program ideje alatt vásárolt termékek nettó értékének 2%-a. <span data-todo>2028 januárjában számoljuk el, és a következő vásárlásodból levonjuk, vagy online kuponként kapod meg.</span></p></div>
-        </details>
-        <details>
-          <summary>Mi történik, ha egy hónapban nem vásárolok?</summary>
-          <div class="faq__body"><p>Kikerülsz a programból, így a havi ajánlatok és az év végi bónusz megszűnik. Vásárolni ugyanúgy tudsz, de újra csak a következő csatlakozási időszakban léphetsz be.</p></div>
-        </details>
-        <details>
-          <summary>Van minimális rendelési érték?</summary>
-          <div class="faq__body"><p>Nincs. Bármekkora összegű havi vásárlás teljesíti a feltételt.</p></div>
-        </details>
-        <details>
-          <summary>Hogyan tudom beváltani a kedvezményeket?</summary>
-          <div class="faq__body"><p data-todo>Az aktuális ajánlatokat és kuponkódokat e-mailben küldjük. A kuponkódot a webshopban a kosárban, telefonos vagy e-mailes rendelésnél pedig a rendelés leadásakor tudod érvényesíteni.</p></div>
-        </details>
-        <details>
-          <summary>Jeleznem kell, ha vásárolok?</summary>
-          <div class="faq__body"><p>Nem. Minden csatornán leadott rendelésed automatikusan beleszámít – telefonon, e-mailben, személyesen és a webshopban is.</p></div>
-        </details>
-        <details>
-          <summary>Tavaly is tag voltam. Újra jelentkeznem kell?</summary>
-          <div class="faq__body"><p>Igen. A program minden évben újraindul, ezért a korábbi tagoknak is újra kell jelentkezniük a <span data-todo>2027-es</span> programba.</p></div>
-        </details>
-        <details>
-          <summary>Csatlakozhatok év közben is?</summary>
-          <div class="faq__body"><p>Nem, csak a csatlakozási időszakban, ami <span data-todo>2027. január 31-ig</span> tart. Utána legközelebb egy év múlva nyílik újra.</p></div>
-        </details>
-        <details>
-          <summary>Honnan tudom meg, milyen kedvezmények vannak?</summary>
-          <div class="faq__body"><p>E-mailben értesítünk minden aktuális ajánlatról, így semmiről nem maradsz le.</p></div>
-        </details>
+        <details><summary>Hogyan tudok csatlakozni?</summary><div class="faq__body"><p>A „Csatlakozom” gombbal kitöltöd a rövid jelentkezési űrlapot a tooler.com-on. A jelentkezést e-mailben visszaigazoljuk.</p></div></details>
+        <details><summary>Mi az a szerszámbónusz, és hogyan kapom meg?</summary><div class="faq__body"><p>A program ideje alatt vásárolt termékek nettó értékének 2%-a. <span data-todo>2028 januárjában számoljuk el, és a következő vásárlásodból levonjuk, vagy online kuponként kapod meg.</span></p></div></details>
+        <details><summary>Mi történik, ha egy hónapban nem vásárolok?</summary><div class="faq__body"><p>Kikerülsz a programból, így a havi ajánlatok és az év végi bónusz megszűnik. Vásárolni ugyanúgy tudsz, de újra csak a következő csatlakozási időszakban léphetsz be.</p></div></details>
+        <details><summary>Van minimális rendelési érték?</summary><div class="faq__body"><p>Nincs. Bármekkora összegű havi vásárlás teljesíti a feltételt.</p></div></details>
+        <details><summary>Hogyan tudom beváltani a kedvezményeket?</summary><div class="faq__body"><p data-todo>Az aktuális ajánlatokat és kuponkódokat e-mailben küldjük. A kódot a webshopban a kosárban, telefonos vagy e-mailes rendelésnél a rendelés leadásakor tudod érvényesíteni.</p></div></details>
+        <details><summary>Jeleznem kell, ha vásárolok?</summary><div class="faq__body"><p>Nem. Minden csatornán leadott rendelésed automatikusan beleszámít: telefon, e-mail, személyes és webshop.</p></div></details>
+        <details><summary>Tavaly is tag voltam. Újra jelentkeznem kell?</summary><div class="faq__body"><p>Igen. A program minden évben újraindul, ezért a korábbi tagoknak is újra kell jelentkezniük a <span data-todo>2027-es</span> programba.</p></div></details>
+        <details><summary>Csatlakozhatok év közben is?</summary><div class="faq__body"><p>Nem, csak a csatlakozási időszakban, ami <span data-todo>2027. január 31-ig</span> tart.</p></div></details>
+        <details><summary>Honnan tudom meg, milyen kedvezmények vannak?</summary><div class="faq__body"><p>E-mailben értesítünk minden aktuális ajánlatról, így semmiről nem maradsz le.</p></div></details>
       </div>
     </div>
   </section>
 
-  <!-- ============ ZÁRÓ CTA ============ -->
-  <section class="section section--blueprint final" aria-labelledby="final-title">
-    <div class="container">
-      <span class="eyebrow">Utolsó lépés</span>
-      <h2 id="final-title" style="margin-top: var(--sp-4);">Kis havi vásárlás ma, <span class="hl">nagyobb kedvezmény</span> holnap.</h2>
-      <p>A csatlakozási időszak rövid, és évente csak egyszer nyílik meg. Ne maradj ki a <span data-todo>2027-es</span> programból.</p>
-      <a class="btn btn--primary btn--lg" href="https://tooler.com/landing/husegprogram-2027" data-cta="final">
-        Csatlakozom a Hűségprogramhoz
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-      <p class="final__small">Ingyenes · Nincs minimum rendelés · Évente egyszer nyílik</p>
+  <!-- ============ ZÁRÓ ============ -->
+  <section class="sec sec--ink blueprint final" aria-labelledby="final-title">
+    <span class="giant final__ghost" aria-hidden="true">2%</span>
+    <div class="wrap">
+      <span class="label"><b>10</b> Utolsó lépés</span>
+      <h2 id="final-title" class="poster" style="margin-top: var(--sp-6);">
+        <span class="l1">Ne maradj ki</span>
+        <span class="l2">ebből</span>
+        <span class="l3">az évből.</span>
+      </h2>
+      <div class="grid12 final__row">
+        <p>Kis havi vásárlás ma, nagyobb kedvezmény holnap. A csatlakozási időszak rövid, és évente csak egyszer nyílik meg.</p>
+        <div class="btn-wrap">
+          <a class="btn btn--primary btn--xl" href="https://tooler.com/landing/husegprogram-2027" data-cta="final">
+            Csatlakozom
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </a>
+          <p class="final__small">Ingyenes · Nincs minimum · Évente egyszer</p>
+        </div>
+      </div>
     </div>
   </section>
 </main>
 
 <!-- ============ FOOTER ============ -->
 <footer class="site-footer">
-  <div class="container">
+  <div class="wrap">
     <div class="site-footer__grid">
       <div>
         <span class="brand__wordmark">TOOLER</span>

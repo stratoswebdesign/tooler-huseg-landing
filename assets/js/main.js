@@ -38,7 +38,7 @@
   });
 
   /* ---------- 2. Megjelenési animáció ---------- */
-  const reveals = document.querySelectorAll('.reveal');
+  const reveals = document.querySelectorAll('.reveal, .reveal-x');
   if ('IntersectionObserver' in window && !reduceMotion) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
