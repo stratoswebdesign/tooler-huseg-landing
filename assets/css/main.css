@@ -528,5 +528,5 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* ---------- 30. Hero cím: három, térközzel tagolt blokk; az utolsó dőlt ---------- */
 .hero h1 .l2 { margin-top: .32em; }
-.hero h1 .l3 { margin-top: .32em; font-style: italic; letter-spacing: -.02em; }
+.hero h1 .l3 { margin-top: .32em; font-style: italic; font-weight: 400; letter-spacing: -.01em; }
 @media (min-width: 900px) { .hero h1 { position: relative; top: -3vh; } }
