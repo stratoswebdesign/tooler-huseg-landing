@@ -14,4 +14,4 @@ Minden kép a Megrendelő (GranTOOL Kft. / TOOLER) saját felületeiről szárma
 
 A GranTOOL Facebook-oldaláról nem töltöttünk le képet (bejelentkezés kell hozzá). Ha onnan friss csapat- vagy rendezvényfotót szeretnétek, töltsétek fel ide, és cseréljük.
 | ../grantool-logo-20ev.jpg | Rólunk – csoportkép felirata | https://www.grantool.hu/assets/img/logo/logo-1.jpg (a grantool.hu fejléce, 200×45, az elérhető legnagyobb méret) |
-| ../tooler-logo-karacsony.svg | Fejléc + footer (ünnepi időszak) | Saját rajz a tooler-logo.svg-re (hó + mikulássapka); a tooler.com-on 2026-12-09-én nem volt letölthető karácsonyi logófájl |
+| ../tooler-logo-karacsony.svg | Fejléc + footer (ünnepi időszak) | Saját vektoros újrarajzolás Artúr tooler.com-os képernyőképe alapján (hókupacok, jégcsapok, mikulássapka); eredeti fájl nem volt letölthető |

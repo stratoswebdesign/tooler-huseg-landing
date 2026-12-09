@@ -532,5 +532,5 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media (min-width: 900px) { .hero h1 { position: relative; top: -3vh; } }
 
 /* ---------- 31. Ünnepi TOOLER-logó (hó + mikulássapka). Ünnepek után: index.html-ben a két <img> vissza tooler-logo.svg-re (width 132, height 15), a --xmas osztály törölhető. ---------- */
-.brand__logo--xmas { height: 28px; margin-top: -13px; overflow: visible; }
-@media (min-width: 720px) { .brand__logo--xmas { height: 34px; margin-top: -16px; } }
+.brand__logo--xmas { height: 29px; margin: -9.4px 0 -4.7px -9px; overflow: visible; }
+@media (min-width: 720px) { .brand__logo--xmas { height: 35px; margin: -11.2px 0 -5.7px -10.8px; } }
