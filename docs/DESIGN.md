@@ -1,0 +1,58 @@
+# Design döntések – „Precíziós” vonal
+
+## Kiindulás
+
+Az ajánlat (GT-2026-11) helyzetértékelése szerint a régi oldal **tartalmilag erős** (konkrét számok, jól átgondolt jutalmak, részletes GYIK), de a megvalósítás visszafogja a csatlakozást:
+
+| Probléma a régi oldalon | Megoldás az új vonalban |
+|---|---|
+| ~9 azonos CTA, zajos | 3 tartalmi CTA (hero, vélemények utáni sáv, záró) + fejléc + mobil sticky sáv. A zöld szín **csak** a CTA-é, így kevesebb gomb is jobban látszik. |
+| Ismétlődő bekezdések | Minden üzenet egy szekcióban él, a GYIK csak rövid megerősítés. |
+| Elírások | Teljes újraszövegezés, egységes tegező, motiváló hangnem. |
+| Ellentmondásos bónusz/ajándék szabály | Egyetlen kanonikus megfogalmazás (jutalom kártya + GYIK ugyanazt mondja), `data-todo`-val jelölve, amíg a Megrendelő meg nem erősíti. |
+| Hiányzó alt, noindex, maradványelemek | Szemantikus HTML, aria-címkék, `index, follow`, OG, JSON-LD, nincs page builder maradvány. |
+| Évente újraírandó tartalom | Évszám-függő elemek `data-todo` jelöléssel + `CONFIG` a JS-ben → jövőre gyorsan frissíthető. |
+
+## Koncepció
+
+**„Precíziós”** – a CNC-megmunkálás és a műszaki rajz vizuális nyelve: blueprint rácsminta a sötét szekciókban, illesztési sarokjelek a kártyákon, mono betűs „adatlap” címkék. A célcsoport (beszerző, cégvezető, CNC-szakember) ezt a nyelvet ismeri – a program így nem marketing-ígéretnek, hanem **specifikációnak** hat: pontos, mérhető, megbízható.
+
+Az arculat az élő oldalról és a TOOLER logóból jön: `#173036` mélytürkiz, `#53D1ED` világoskék, `#6BD425` zöld, Montserrat.
+
+## Szekciósorrend és szerepük
+
+1. **Hero** – ígéret egy mondatban („Vásárolj havonta egyszer. Mi egész évben jutalmazunk.”) + adatlap-kártya a 2%-kal és élő visszaszámlálóval a határidőig (sürgetés, de nem tolakodó). **CTA #1**
+2. **Statisztika sáv** – 6 animált szám, a hero alá „becsúszva” → azonnali hitelesség.
+3. **Kinek szól** – 3 célcsoport-blokk (ajánlat 02. tétel), mindegyik egy fájdalompontra válaszol.
+4. **Jutalmak** – 4 kártya, a 2% bónusz kiemelve (`reward--featured`).
+5. **Hogyan működik** – 3 lépés + a két legfontosabb szabály (mi számít bele, mi van ha kimarad egy hónap).
+6. **Idővonal** – a program éve 4 pontban, a végén a 2% (zöld = cél).
+7. **Vélemények** – társas bizonyíték (helyőrzők, valós idézetek kellenek).
+8. **CTA sáv** – „Magadra ismertél?” – a régi oldal jól működő mondatát megtartottuk. **CTA #2**
+9. **Rólunk** – 2006 óta, szakértői csapat → bizalom.
+10. **Feltételek** – „Ingyenes. Egyetlen feltétellel.” + határidő sáv.
+11. **GYIK** – 9 kérdés, natív `<details>`, egyszerre egy nyitva.
+12. **Záró CTA** – sürgetés + kockázatcsökkentés. **CTA #3**
+13. **Mobil sticky CTA** – a hero után jelenik meg, a záró CTA-nál eltűnik.
+
+## Hangnem (szöveg)
+
+- Tegező, közvetlen, rövid mondatok, aktív igék.
+- Előbb az előny, aztán a feltétel („Mi egész évben jutalmazunk” → „egyetlen feltétel: havonta egy vásárlás”).
+- Számok mindig számjeggyel (2%, 3, 20+).
+- Nincs „kattints ide”, a gomb mindig azt mondja, ami történik: „Csatlakozom”.
+
+## Konverziókövetés
+
+- Minden CTA `data-cta` attribútummal azonosítva (`header`, `hero`, `mid`, `final`, `sticky`).
+- Kattintáskor: `dataLayer.push({event: 'join_click', cta_position})`, `gtag('event','join_click')`, `fbq('track','Lead')`.
+- A link UTM-et kap: `utm_source=huseg.tooler.com&utm_medium=landing&utm_campaign=husegprogram-2027&utm_content=<pozíció>`; a landingre érkező UTM-eket (pl. Ads/Meta kampány) továbbadja.
+- GYIK megnyitás: `faq_open` esemény – megmutatja, mi a valódi kérdés a csatlakozás előtt.
+
+## Akadálymentesség és teljesítmény
+
+- Kontraszt: minden szövegszín WCAG AA felett (részletek a `design-system.html`-ben).
+- `prefers-reduced-motion`: minden animáció kikapcsol.
+- Billentyűzet: skip link, látható fókusz, a rejtett sticky CTA nem fókuszálható.
+- JS nélkül is teljes tartalom (progresszív javítás).
+- Nincs külső JS könyvtár; CSS ~20 KB, JS ~5 KB tömörítés nélkül.

@@ -1,0 +1,130 @@
+/* ==========================================================================
+   TOOLER Hűségprogram – Design tokenek
+   "Precíziós" design vonal · Stratos Webdesign · 2026
+   Minden szín, méret, betű és árnyék innen jön: a komponensek csak
+   ezekre a változókra hivatkoznak. Arculati módosítás = csak ezt a fájlt
+   kell szerkeszteni.
+   ========================================================================== */
+
+:root {
+  /* ---- Szín: alap (TOOLER mélytürkiz, az élő oldal #173036 színéből) ---- */
+  --c-ink-950: #0a171a;
+  --c-ink-900: #0f2226;
+  --c-ink-800: #173036;   /* márka alapszín – sötét felületek */
+  --c-ink-700: #2d4c53;
+  --c-ink-600: #406268;
+  --c-ink-500: #577075;   /* másodlagos szöveg világos háttéren */
+  --c-ink-300: #b2bdbf;
+  --c-ink-200: #d3dcdd;
+  --c-ink-100: #e8eff0;
+  --c-paper:   #f4fafa;   /* világos szekcióháttér */
+  --c-white:   #ffffff;
+
+  /* ---- Szín: kiemelés (TOOLER világoskék) – információ, adat, fókusz ---- */
+  --c-cyan-700: #0a7189;   /* szöveg világos háttéren (AA) */
+  --c-cyan-600: #1fb3d3;
+  --c-cyan-500: #53d1ed;
+  --c-cyan-300: #93e3f4;
+  --c-cyan-100: #cbf1fa;
+  --c-cyan-050: #eafafd;
+
+  /* ---- Szín: akció (TOOLER zöld) – KIZÁRÓLAG csatlakozás CTA ---- */
+  --c-lime-700: #4c9a17;
+  --c-lime-600: #5bbd1c;
+  --c-lime-500: #6bd425;
+  --c-lime-100: #e3f8d4;
+
+  /* ---- Szín: állapot ---- */
+  --c-danger:  #ba0000;
+  --c-warning: #f2b705;
+
+  /* ---- Szemantikus szerepek ---- */
+  --color-bg:            var(--c-white);
+  --color-bg-alt:        var(--c-paper);
+  --color-bg-inverse:    var(--c-ink-800);
+  --color-text:          var(--c-ink-800);
+  --color-text-muted:    var(--c-ink-500);
+  --color-text-inverse:  var(--c-white);
+  --color-text-inverse-muted: var(--c-ink-300);
+  --color-border:        var(--c-ink-200);
+  --color-border-inverse: rgba(255, 255, 255, .12);
+  --color-accent:        var(--c-cyan-500);
+  --color-action:        var(--c-lime-500);
+  --color-action-hover:  var(--c-lime-600);
+  --color-action-text:   var(--c-ink-900);
+  --color-focus:         var(--c-cyan-500);
+
+  /* ---- Tipográfia ----
+     Montserrat: márkabetű, címsorok (az élő oldalról átvéve)
+     Hanken Grotesk: folyószöveg – jól olvasható, semleges
+     JetBrains Mono: technikai címkék, számok – a CNC/műszaki rajz hangulat */
+  --font-display: "Montserrat", system-ui, sans-serif;
+  --font-body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* Fluid típusskála (360px → 1280px) */
+  --fs-xs:   0.8125rem;                              /* 13 */
+  --fs-sm:   0.9375rem;                              /* 15 */
+  --fs-base: 1.0625rem;                              /* 17 */
+  --fs-lg:   clamp(1.125rem, 1.05rem + .35vw, 1.3125rem);
+  --fs-xl:   clamp(1.3125rem, 1.15rem + .7vw, 1.75rem);
+  --fs-2xl:  clamp(1.625rem, 1.3rem + 1.4vw, 2.5rem);
+  --fs-3xl:  clamp(2.125rem, 1.5rem + 2.8vw, 3.75rem);
+  --fs-stat: clamp(2.25rem, 1.7rem + 2.4vw, 3.5rem);
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-black: 800;
+
+  --lh-tight: 1.08;
+  --lh-snug: 1.25;
+  --lh-body: 1.6;
+
+  --tracking-label: .14em;
+  --tracking-tight: -.02em;
+
+  /* ---- Térköz (4px alap) ---- */
+  --sp-1: .25rem;  --sp-2: .5rem;   --sp-3: .75rem;  --sp-4: 1rem;
+  --sp-5: 1.25rem; --sp-6: 1.5rem;  --sp-8: 2rem;    --sp-10: 2.5rem;
+  --sp-12: 3rem;   --sp-16: 4rem;   --sp-20: 5rem;   --sp-24: 6rem;
+  --section-y: clamp(4rem, 2.5rem + 6vw, 8rem);
+
+  /* ---- Elrendezés ---- */
+  --container: 1200px;
+  --container-narrow: 820px;
+  --gutter: clamp(1.25rem, .8rem + 2vw, 2.5rem);
+
+  /* ---- Forma: szögletesebb sarkok = precíziós, ipari karakter ---- */
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* ---- Árnyék ---- */
+  --shadow-sm: 0 1px 2px rgba(15, 34, 38, .06), 0 1px 1px rgba(15, 34, 38, .04);
+  --shadow-md: 0 8px 24px -8px rgba(15, 34, 38, .18);
+  --shadow-lg: 0 24px 60px -20px rgba(15, 34, 38, .35);
+  --shadow-action: 0 10px 30px -10px rgba(107, 212, 37, .65);
+  --glow-cyan: 0 0 0 1px rgba(83, 209, 237, .35), 0 0 40px -8px rgba(83, 209, 237, .45);
+
+  /* ---- Mozgás ---- */
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-slow: 600ms;
+
+  /* ---- Rétegek ---- */
+  --z-header: 50;
+  --z-sticky-cta: 60;
+
+  /* ---- Műszaki rács (blueprint háttérminta) ---- */
+  --grid-line: rgba(83, 209, 237, .08);
+  --grid-size: 32px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; }
+}

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="hu" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design rendszer – TOOLER Hűségprogram („Precíziós” vonal)</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=montserrat:600,700,800|hanken-grotesk:400,500,600,700|jetbrains-mono:400,500,700&display=swap">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+  <style>
+    /* Csak a dokumentációs oldal saját stílusai */
+    .ds-section { padding-block: var(--sp-16); border-bottom: 1px solid var(--color-border); }
+    .ds-section h2 { font-size: var(--fs-2xl); margin-bottom: var(--sp-2); }
+    .ds-section > .container > p { color: var(--color-text-muted); max-width: 720px; margin-bottom: var(--sp-8); }
+    .ds-h3 { font-size: var(--fs-sm); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: var(--tracking-label); color: var(--c-ink-500); margin: var(--sp-10) 0 var(--sp-4); font-weight: 500; }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--sp-4); }
+    .swatch { border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; background: #fff; }
+    .swatch__chip { height: 84px; }
+    .swatch__meta { padding: var(--sp-3); font-size: var(--fs-xs); line-height: 1.4; }
+    .swatch__meta b { display: block; font-size: var(--fs-sm); }
+    .swatch__meta code { font-family: var(--font-mono); color: var(--c-ink-500); }
+    .type-row { display: grid; grid-template-columns: 160px 1fr; gap: var(--sp-6); align-items: baseline; padding-block: var(--sp-4); border-bottom: 1px dashed var(--color-border); }
+    .type-row code { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--c-ink-500); }
+    .demo-row { display: flex; flex-wrap: wrap; gap: var(--sp-4); align-items: center; }
+    .demo-dark { padding: var(--sp-8); border-radius: var(--radius-lg); background: var(--c-ink-800); }
+    .space-bar { height: 16px; background: var(--c-cyan-500); border-radius: 2px; }
+    .space-row { display: grid; grid-template-columns: 90px 70px 1fr; gap: var(--sp-4); align-items: center; font-family: var(--font-mono); font-size: var(--fs-xs); padding-block: 6px; }
+    .rule-list { display: grid; gap: var(--sp-4); }
+    @media (min-width: 800px) { .rule-list { grid-template-columns: 1fr 1fr; } }
+    .do, .dont { padding: var(--sp-6); border-radius: var(--radius-md); border: 1px solid var(--color-border); }
+    .do { border-top: 4px solid var(--c-lime-500); } .dont { border-top: 4px solid var(--c-danger); }
+    .do h4, .dont h4 { font-size: var(--fs-base); margin-bottom: var(--sp-3); }
+    .do li, .dont li { margin-left: var(--sp-5); color: var(--color-text-muted); margin-top: var(--sp-2); }
+  </style>
+</head>
+<body>
+
+<header class="section section--blueprint" style="padding-block: var(--sp-20);">
+  <div class="container">
+    <span class="eyebrow">Design rendszer · v1.0 · 2026. december</span>
+    <h1 style="font-size: var(--fs-3xl); line-height: var(--lh-tight); font-weight: 800; margin-top: var(--sp-4);">TOOLER Hűségprogram<br><span class="hl">„Precíziós” design vonal</span></h1>
+    <p class="hero__lead">Műszaki rajz-esztétika a TOOLER arculatára építve: mélytürkiz alap, világoskék adat- és fókuszszín, a zöld kizárólag a csatlakozás gombé. Minden érték a <code class="mono">assets/css/tokens.css</code> fájlban él.</p>
+    <div class="hero__actions"><a class="btn btn--ghost" href="index.html">← Vissza a landing oldalhoz</a></div>
+  </div>
+</header>
+
+<!-- ALAPELVEK -->
+<section class="ds-section">
+  <div class="container">
+    <h2>Alapelvek</h2>
+    <p>Az ajánlat (GT-2026-11) problémáira épül: túl sok CTA, ismétlődés, ellentmondások. A design rendszer ezeket szerkezetileg zárja ki.</p>
+    <div class="grid grid--3">
+      <div class="card"><h3>1. Egy akció, egy szín</h3><p>A lime zöld (<code class="mono">--color-action</code>) csak a „Csatlakozom” gombon jelenik meg. Így a CTA mindig kiugrik, de nem zajos: 3 tartalmi + fejléc + mobil sáv, a korábbi ~9 helyett.</p></div>
+      <div class="card"><h3>2. Számok elöl</h3><p>A program ereje a konkrétumokban van (2%, 3 ajándék, 20+ kedvezmény). Ezek mono betűs „adatlap” formában, animált számlálóval jelennek meg.</p></div>
+      <div class="card"><h3>3. Egy állítás, egy hely</h3><p>Minden szabály (bónusz beváltása, kimaradó hónap) pontosan egy helyen van kifejtve, a GYIK csak rövid megerősítést ad – így nem lehet ellentmondás.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SZÍNEK -->
+<section class="ds-section">
+  <div class="container">
+    <h2>Színek</h2>
+    <p>Az élő huseg.tooler.com oldal színeiből (#173036, #53D1ED, #6BD425) származtatott, kiterjesztett skála. Kontraszt: fehér az ink-800-on 13,9:1, ink-900 a lime-500-on 8,7:1, cyan-700 fehéren 5,6:1 (mind WCAG AA felett). A cyan-500/600 világos háttéren csak díszítésre, szövegre nem.</p>
+
+    <h3 class="ds-h3">Alap – Ink (mélytürkiz)</h3>
+    <div class="swatches">
+      <div class="swatch"><div class="swatch__chip" style="background:var(--c-ink-950)"></div><div class="swatch__meta"><b>Ink 950</b><code>#0a171a</code> lábléc</div></div>
+      <div class="swatch"><div class="swatch__chip" style="background:var(--c-ink-900)"></div><div class="swatch__meta"><b>Ink 900</b><code>#0f2226</code> CTA szöveg</div></div>
+      <div class="swatch"><div class="swatch__chip" style="background:var(--c-ink-800)"></div><div class="swatch__meta"><b>Ink 800 ★</b><code>#173036</code> márka alap</div></div>
+      <div class="swatch"><div class="swatch__chip" style="background:var(--c-ink-700)"></div><div class="swatch__meta"><b>Ink 700</b><code>#2d4c53</code></div></div>
+      <div class="swatch"><div class="swatch__chip" style="background:var(--c-ink-500)"></div><div class="swatch__meta"><b>Ink 500</b><code>#577075</code> másodlagos szöveg</div></div>
+      <div class="swatch"><div class="swatch__chip" style="background:var(--c-ink-300)"></div><div class="swatch__meta"><b>Ink 300</b><code>#b2bdbf</code> szöveg sötéten</div></div>
+      <div class="swatch"><div class="swatch__chip" style="background:var(--c-ink-200)"></div><div class="swatch__meta"><b>Ink 200</b><code>#d3dcdd</code> keretek</div></div>
+      <div class="swatch"><div class="swatch__chip" style="background:var(--c-paper)"></div><div class="swatch__meta"><b>Paper</b><code>#f4fafa</code> alt. háttér</div></div>
+    </div>
+
+    <h3 class="ds-h3">Kiemelés – Cyan (adat, fókusz, kiemelt szó)</h3>
+    <div class="swatches">
+      <div class="swatch"><div class="swatch__chip" style="background:var(--c-cyan-700)"></div><div class="swatch__meta"><b>Cyan 700</b><code>#0a7189</code> szöveg világoson</div></div>
+      <div class="swatch"><div class="swatch__chip" style="background:var(--c-cyan-600)"></div><div class="swatch__meta"><b>Cyan 600</b><code>#1fb3d3</code> díszítés</div></div>
+      <div class="swatch"><div class="swatch__chip" style="background:var(--c-cyan-500)"></div><div class="swatch__meta"><b>Cyan 500 ★</b><code>#53d1ed</code></div></div>
+      <div class="swatch"><div class="swatch__chip" style="background:var(--c-cyan-300)"></div><div class="swatch__meta"><b>Cyan 300</b><code>#93e3f4</code></div></div>
+      <div class="swatch"><div class="swatch__chip" style="background:var(--c-cyan-100)"></div><div class="swatch__meta"><b>Cyan 100</b><code>#cbf1fa</code></div></div>
+    </div>
+
+    <h3 class="ds-h3">Akció – Lime (KIZÁRÓLAG a csatlakozás CTA)</h3>
+    <div class="swatches">
+      <div class="swatch"><div class="swatch__chip" style="background:var(--c-lime-600)"></div><div class="swatch__meta"><b>Lime 600</b><code>#5bbd1c</code> hover</div></div>
+      <div class="swatch"><div class="swatch__chip" style="background:var(--c-lime-500)"></div><div class="swatch__meta"><b>Lime 500 ★</b><code>#6bd425</code> CTA</div></div>
+      <div class="swatch"><div class="swatch__chip" style="background:var(--c-lime-100)"></div><div class="swatch__meta"><b>Lime 100</b><code>#e3f8d4</code> határidő sáv</div></div>
+      <div class="swatch"><div class="swatch__chip" style="background:var(--c-warning)"></div><div class="swatch__meta"><b>Warning</b><code>#f2b705</code> figyelmeztetés</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPOGRÁFIA -->
+<section class="ds-section">
+  <div class="container">
+    <h2>Tipográfia</h2>
+    <p>Montserrat a márkabetű (címsorok), Hanken Grotesk a folyószöveg, JetBrains Mono a technikai címkék és adatok. A skála fluid: 360 px-től 1280 px-ig arányosan nő.</p>
+    <div class="type-row"><code>--fs-3xl · 800</code><span style="font-family:var(--font-display);font-weight:800;font-size:var(--fs-3xl);line-height:1.08;letter-spacing:-.02em">Mi egész évben jutalmazunk.</span></div>
+    <div class="type-row"><code>--fs-2xl · 700</code><span style="font-family:var(--font-display);font-weight:700;font-size:var(--fs-2xl);letter-spacing:-.02em">Ezzel díjazzuk a hűségedet</span></div>
+    <div class="type-row"><code>--fs-xl · 700</code><span style="font-family:var(--font-display);font-weight:700;font-size:var(--fs-xl)">2% év végi szerszámbónusz</span></div>
+    <div class="type-row"><code>--fs-lg · body</code><span style="font-size:var(--fs-lg)">Lead szöveg – bevezető bekezdések szekciók elején.</span></div>
+    <div class="type-row"><code>--fs-base · body</code><span>Folyószöveg, 17 px, 1.6 sormagasság. Rövid bekezdések, aktív igék, tegező hangnem.</span></div>
+    <div class="type-row"><code>eyebrow · mono</code><span class="eyebrow">Hogyan működik?</span></div>
+    <div class="type-row"><code>--fs-stat · 800</code><span class="stat__value">250<small>+</small></span></div>
+  </div>
+</section>
+
+<!-- TÉRKÖZ & FORMA -->
+<section class="ds-section">
+  <div class="container">
+    <h2>Térköz, sarkok, árnyék</h2>
+    <p>4 px-es alaprács. Szekciók között fluid <code class="mono">--section-y</code> (64–128 px). Szögletesebb sarkok (6–16 px) az ipari, precíziós karakterhez.</p>
+    <div class="space-row"><span>--sp-2</span><span>8px</span><div class="space-bar" style="width:8px"></div></div>
+    <div class="space-row"><span>--sp-4</span><span>16px</span><div class="space-bar" style="width:16px"></div></div>
+    <div class="space-row"><span>--sp-6</span><span>24px</span><div class="space-bar" style="width:24px"></div></div>
+    <div class="space-row"><span>--sp-8</span><span>32px</span><div class="space-bar" style="width:32px"></div></div>
+    <div class="space-row"><span>--sp-12</span><span>48px</span><div class="space-bar" style="width:48px"></div></div>
+    <div class="space-row"><span>--sp-16</span><span>64px</span><div class="space-bar" style="width:64px"></div></div>
+    <div class="space-row"><span>--sp-24</span><span>96px</span><div class="space-bar" style="width:96px"></div></div>
+    <h3 class="ds-h3">Sarkok és árnyékok</h3>
+    <div class="demo-row">
+      <div style="width:120px;height:80px;background:#fff;border:1px solid var(--color-border);border-radius:var(--radius-sm);box-shadow:var(--shadow-sm);display:grid;place-items:center;font:12px var(--font-mono)">sm · 6px</div>
+      <div style="width:120px;height:80px;background:#fff;border:1px solid var(--color-border);border-radius:var(--radius-md);box-shadow:var(--shadow-md);display:grid;place-items:center;font:12px var(--font-mono)">md · 10px</div>
+      <div style="width:120px;height:80px;background:#fff;border:1px solid var(--color-border);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);display:grid;place-items:center;font:12px var(--font-mono)">lg · 16px</div>
+    </div>
+  </div>
+</section>
+
+<!-- KOMPONENSEK -->
+<section class="ds-section">
+  <div class="container">
+    <h2>Komponensek</h2>
+    <p>Minden komponens osztálynév-alapú, sima HTML/CSS – keretrendszer nélkül szerkeszthető.</p>
+
+    <h3 class="ds-h3">Gombok</h3>
+    <div class="demo-row">
+      <a class="btn btn--primary btn--lg" href="#">Csatlakozom <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn--primary" href="#">.btn--primary</a>
+      <a class="btn btn--primary btn--sm" href="#">.btn--sm</a>
+      <a class="btn btn--outline" href="#">.btn--outline</a>
+    </div>
+    <div class="demo-dark" style="margin-top:var(--sp-4)"><div class="demo-row">
+      <a class="btn btn--primary" href="#">Elsődleges sötéten</a>
+      <a class="btn btn--ghost" href="#">.btn--ghost</a>
+    </div></div>
+
+    <h3 class="ds-h3">Chip / címke</h3>
+    <div class="demo-row">
+      <span class="chip">.chip</span>
+      <span class="chip chip--live">.chip--live</span>
+      <span class="eyebrow">.eyebrow</span>
+    </div>
+    <div class="demo-dark" style="margin-top:var(--sp-4)"><span class="chip chip--dark chip--live">Nyitva a jelentkezés</span></div>
+
+    <h3 class="ds-h3">Kártyák</h3>
+    <div class="grid grid--3">
+      <article class="card card--marked"><div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><p class="persona__role">.card--marked</p><h3>Célcsoport kártya</h3><p>Hoverre megjelennek a műszaki illesztési sarokjelek.</p></article>
+      <div class="demo-dark" style="padding:0;background:var(--c-ink-800)"><article class="card card--dark reward" style="height:100%"><span class="reward__num">01</span><h3>.card--dark</h3><p>Sötét szekcióban, cyan glow hoverre.</p><p class="reward__meta">meta sor</p></article></div>
+      <div class="demo-dark" style="padding:0;background:var(--c-ink-800)"><article class="card card--dark reward reward--featured" style="height:100%"><span class="reward__num">04</span><div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></div><h3>.reward--featured</h3><p>Csak a fő jutalom (2%) kapja.</p></article></div>
+    </div>
+
+    <h3 class="ds-h3">Statisztika</h3>
+    <div class="stats__grid" style="grid-template-columns:repeat(3,1fr)">
+      <div class="stat"><div class="stat__value"><span data-count="2">2</span><small>%</small></div><p class="stat__label">.stat + data-count</p></div>
+      <div class="stat"><div class="stat__value"><span data-count="1000" data-format="thousands">1 000</span><small>+</small></div><p class="stat__label">data-format="thousands"</p></div>
+      <div class="stat"><div class="stat__value"><span data-count="25">25</span><small>M Ft+</small></div><p class="stat__label">mértékegység: &lt;small&gt;</p></div>
+    </div>
+
+    <h3 class="ds-h3">Megjegyzés doboz</h3>
+    <div class="rules" style="margin-top:0">
+      <div class="note"><h3>.note</h3><p>Szabály magyarázata, információ.</p></div>
+      <div class="note note--warn"><h3>.note--warn</h3><p>Fontos következmény, figyelmeztetés.</p></div>
+    </div>
+
+    <h3 class="ds-h3">GYIK (natív &lt;details&gt;)</h3>
+    <div class="faq" data-faq style="max-width:720px">
+      <details open><summary>Nyitott állapot</summary><div class="faq__body"><p>JavaScript nélkül is működik; a JS csak azt biztosítja, hogy egyszerre egy legyen nyitva.</p></div></details>
+      <details><summary>Zárt állapot</summary><div class="faq__body"><p>Tartalom.</p></div></details>
+    </div>
+
+    <h3 class="ds-h3">CTA sáv</h3>
+    <div class="cta-band"><div><h2>Magadra ismertél? <span class="hl-action">Lépj be most.</span></h2><p>.cta-band – blueprint rácsmintával.</p></div><a class="btn btn--primary btn--lg" href="#">Csatlakozom</a></div>
+  </div>
+</section>
+
+<!-- HASZNÁLATI SZABÁLYOK -->
+<section class="ds-section">
+  <div class="container">
+    <h2>Szabályok</h2>
+    <p>Rövid szerkesztési útmutató a további munkához.</p>
+    <div class="rule-list">
+      <div class="do"><h4>Így igen</h4><ul>
+        <li>Zöld csak a csatlakozás gombon. Másodlagos akció: <code class="mono">.btn--ghost</code> / <code class="mono">.btn--outline</code>.</li>
+        <li>Szekciónként legfeljebb egy kiemelt (cyan) szó a címben.</li>
+        <li>Sötét és világos szekciók váltakoznak – a ritmus vezeti a görgetést.</li>
+        <li>Új szín vagy méret csak új tokenként, a tokens.css-ben.</li>
+        <li>Minden képnek beszédes <code class="mono">alt</code> szöveg; WebP, max. 1600 px széles.</li>
+      </ul></div>
+      <div class="dont"><h4>Így ne</h4><ul>
+        <li>Ne tegyünk CTA-t minden szekció végére – a mostani 3 + fejléc + mobil sáv elég.</li>
+        <li>Ne ismételjük meg ugyanazt a szabályt két helyen eltérő szöveggel.</li>
+        <li>Ne használjunk hex kódot közvetlenül a komponensekben.</li>
+        <li>Ne tegyünk élesbe kitalált ügyfélvéleményt vagy nem igazolt számot.</li>
+        <li>Ne használjunk lekerekített „pill” gombot – a forma szögletes, ipari.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer"><div class="container"><span>Stratos Webdesign · TOOLER Hűségprogram design rendszer v1.0</span></div></footer>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
