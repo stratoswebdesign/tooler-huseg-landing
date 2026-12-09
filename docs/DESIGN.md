@@ -1,5 +1,9 @@
 # Design döntések – „Precíziós” vonal
 
+## Hero 95% + zöld hero-gombok (2026-12-09)
+
+A hero minden eszközön a nyitóképernyő 95%-át tölti ki (`min-height: 95svh`, tartalék 95vh), a tartalom függőlegesen középen van; a CTA 1920×1080-tól 375×553-ig mindenhol a hajtás felett. A hero fő gombja és a „Hogyan működik?” aláhúzása GranTOOL-zöld (#6BD425, hover #5CBF1C); a többi CTA világoskék maradt.
+
 ## Valódi fotók (2026-12-09)
 
 A grantool.hu szerszám- és megmunkálásfotói, valamint a régi hűségoldal csapatfotója került be: hero és záró háttér (sötét átmenettel, a szöveg kontrasztja megmarad), fotós jutalom-csempék, satu-fotósáv a „Hogyan működik” alatt, csapatfotó a „Rólunk” szekcióban. A kifutó „2%” háttérszámok kikerültek. Források: `assets/img/photos/FORRASOK.md`.
