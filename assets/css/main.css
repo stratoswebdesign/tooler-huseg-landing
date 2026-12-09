@@ -458,9 +458,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .hero .btn--line { border-bottom-color: var(--c-lime-500); }
 .hero .btn--line:hover { color: var(--c-lime-500); }
 
-/* ---------- 26. Határidő-bélyegző: GranTOOL-fogaskerék (a logó fogaskerekéből újrarajzolva) ---------- */
-.stamp { width: 260px; height: 260px; font-size: 12px; top: calc(var(--section-y) - 80px); background: none; border: 0; border-radius: 0; box-shadow: none; color: var(--c-ink-900); }
-.stamp__gear { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--c-lime-500); filter: drop-shadow(0 14px 22px rgba(15, 34, 38, .35)); }
-.stamp > span { position: relative; z-index: 1; }
-.stamp strong { font-size: 2.8rem; }
-@media (max-width: 899px) { .stamp { width: 210px; height: 210px; } .stamp strong { font-size: 2.2rem; } .stamp > span { font-size: 10px; } }
+/* ---------- 26. Határidő-bélyegző: a GranTOOL-logó fogaskereke (grantool.hu vektoros ikonja), a szöveg a belső ellipszisben ---------- */
+.stamp { width: 340px; height: 340px; font-size: 11px; top: calc(var(--section-y) - 110px); background: none; border: 0; border-radius: 0; box-shadow: none; transform: none; color: var(--c-ink-900); display: block; }
+.stamp__gear { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--c-lime-500); filter: drop-shadow(0 12px 18px rgba(15, 34, 38, .25)); }
+.stamp > span { position: absolute; z-index: 1; left: 51%; top: 47.5%; transform: translate(-50%, -50%) rotate(-38deg); line-height: 1.15; }
+.stamp strong { font-size: 2.5rem; margin-block: 2px; }
+.stamp { font-size: 12px; }
+@media (min-width: 900px) and (max-width: 1179px) { .stamp { width: 270px; height: 270px; top: calc(var(--section-y) - 70px); font-size: 10px; } .stamp strong { font-size: 2rem; } }
+@media (max-width: 899px) { .stamp { width: 240px; height: 240px; top: auto; font-size: 9px; } .stamp strong { font-size: 1.75rem; } }

@@ -10,6 +10,7 @@ Minden kép a Megrendelő (GranTOOL Kft. / TOOLER) saját felületeiről szárma
 | tile-termekek-1400.webp | Jutalmak: szakértői segítség | https://www.grantool.hu/assets/img/content/grantool_termekek_1920x800.jpg |
 | satu-megfogas-1600/800.webp | Hogyan működik – fotósáv | https://www.grantool.hu/assets/images/banners/8_Munkadarab_megfogas_megmunkalokozpont_1920x800.jpg |
 | grantool-csapat-lepcso-1000/600.webp | Rólunk – csapatfotó | Artúr küldte a projektbe 2026-12-09 (lépcsős csoportkép), 4:5-re vágva |
+| ../grantool-fogaskerek.svg | Feltételek – határidő-fogaskerék | https://www.grantool.hu/assets/favicon/safari-pinned-tab.svg (a GranTOOL-logó fogaskereke, vektoros) |
 | final-esztergalas-1920/960.webp | Záró szekció háttér | https://www.grantool.hu/assets/img/content/rolunk_1920x800.jpg |
 
 A GranTOOL Facebook-oldaláról nem töltöttünk le képet (bejelentkezés kell hozzá). Ha onnan friss csapat- vagy rendezvényfotót szeretnétek, töltsétek fel ide, és cseréljük.
