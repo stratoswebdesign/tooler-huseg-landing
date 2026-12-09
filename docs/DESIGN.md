@@ -1,5 +1,9 @@
 # Design döntések – „Precíziós” vonal
 
+## Letisztított hero (2026-12-09, késő este)
+
+Artúr kérésére: kikerült a fejléc „Csatlakozom” gombja, a H1 fölötti „Nyitva a jelentkezés / Határidő” sor, az adatlap-kártya (HP-27, v1, visszaszámláló), a függőleges margócímkék, és mindenhonnan a „0 Ft belépési díj” (magától értetődő). A futószalag maradt, ikonok nélkül. Új hero-rend desktopon: cím balra, bevezető jobbra fent, a két gomb jobbra lent (a heróban, nem a fejlécben). Mobilon: cím → bevezető → gomb.
+
 ## Visszafogott címek + tooler.com/grantool.hu hangnem (2026-12-09)
 
 Visszajelzés: „ne legyenek ilyen óriási címek, kivéve a hero sectionben, de a hero sectionben is a CTA feltétlen már megnyitáskor látszódjon”, a szövegek hangneme pedig a grantool.hu és a tooler.com legyen.

@@ -10,7 +10,7 @@
   const CONFIG = {
     // A tooler.com regisztrációs oldala. Az összes CTA ide mutat.
     joinUrl: 'https://tooler.com/landing/husegprogram-2027', // FELTÉTELEZÉS – egyeztetendő
-    // UTM paraméterek: utm_content = a gomb helye (header, hero, mid, final, sticky)
+    // UTM paraméterek: utm_content = a gomb helye (hero, mid, final, sticky)
     utm: { utm_source: 'huseg.tooler.com', utm_medium: 'landing', utm_campaign: 'husegprogram-2027' },
     // GA4 esemény neve és Meta Pixel egyéni esemény neve a CTA kattintásra
     ga4Event: 'join_click',
