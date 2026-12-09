@@ -76,14 +76,20 @@
     counters.forEach((c) => cio.observe(c));
   }
 
-  /* ---------- 4c. Lebegő footer-kártya: görgetéskor felúszik ---------- */
-  const foot = document.querySelector('.final-zone .site-footer');
-  if (foot && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    foot.classList.add('footer-float');
-    const fio = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) { foot.classList.add('is-in'); fio.disconnect(); } });
-    }, { threshold: 0.12 });
-    fio.observe(foot);
+  /* ---------- 4c. Záró „függöny”: GYIK ragad, a záró kártya fölé úszik ---------- */
+  const fz = document.querySelector('.final-zone');
+  const faq = document.getElementById('gyik');
+  if (fz && faq && 'ResizeObserver' in window) {
+    const root = document.documentElement;
+    root.classList.add('js-curtain');
+    const sync = () => {
+      root.style.setProperty('--fz-h', fz.offsetHeight + 'px');
+      root.style.setProperty('--faq-top', (window.innerHeight - faq.offsetHeight) + 'px');
+    };
+    new ResizeObserver(sync).observe(fz);
+    new ResizeObserver(sync).observe(faq);
+    window.addEventListener('resize', sync, { passive: true });
+    sync();
   }
 
   /* ---------- 4b. Határidő-sáv: a zöld vonal a hátralévő időt mutatja ---------- */
