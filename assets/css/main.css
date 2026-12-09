@@ -484,3 +484,30 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 1023px) { .final-zone { margin-bottom: calc(var(--sp-3) + 72px); } .final-zone .site-footer { padding-bottom: var(--sp-10); } }
 .final-zone .site-footer { padding-top: var(--sp-10); }
 @media (prefers-reduced-motion: reduce) { .js-curtain main { margin-bottom: 0; } .js-curtain main::after { display: none; } .js-curtain #gyik { position: relative; top: auto; } .final-zone { margin-top: var(--sp-6); } }
+
+/* ---------- 28. Számok: balról jobbra emelkedő lépcső (oszlopdiagram-szerű) ---------- */
+.numbers__list { --step: 56px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; column-gap: var(--sp-3); margin-top: var(--sp-12); border-bottom: 2px solid var(--c-ink-800); }
+.numbers__list .numrow { display: flex; flex-direction: column; justify-content: flex-start; gap: var(--sp-3); padding: var(--sp-5) var(--sp-5) var(--sp-6); border: 0; border-top: 3px solid var(--c-ink-800); background: var(--c-ink-100); border-radius: 0 0 0 0; }
+.numbers__list .numrow:last-child { border-bottom: 0; }
+.numbers__list .numrow:nth-child(1) { min-height: calc(160px + 0 * var(--step)); }
+.numbers__list .numrow:nth-child(2) { min-height: calc(160px + 1 * var(--step)); }
+.numbers__list .numrow:nth-child(3) { min-height: calc(160px + 2 * var(--step)); }
+.numbers__list .numrow:nth-child(4) { min-height: calc(160px + 3 * var(--step)); border-top-color: var(--c-cyan-500); }
+.numbers__list .numrow__v { white-space: nowrap; }
+.numbers__list .numrow__l { max-width: 22ch; }
+@media (min-width: 900px) {
+  .numbers__hero { grid-column: 1 / -1; }
+  .numbers__list { grid-column: 1 / -1; --step: 72px; column-gap: var(--sp-4); }
+  .numbers__list .numrow { padding: var(--sp-6) var(--sp-6) var(--sp-8); }
+}
+@media (min-width: 600px) and (max-width: 899px) { .numbers__list .numrow { padding: var(--sp-4) var(--sp-3) var(--sp-5); } .numbers__list .numrow__v { font-size: 2rem; } }
+/* mobil: egymás alatt, de minden sor alatt egyre hosszabb „lépcsőfok”-sáv jelzi az emelkedést */
+@media (max-width: 599px) {
+  .numbers__list { display: block; border-bottom: 0; }
+  .numbers__list .numrow { min-height: 0 !important; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: baseline; padding: var(--sp-5) 0 var(--sp-6); background: none; border-top: 1px solid var(--c-ink-200); }
+  .numbers__list .numrow::after { content: ""; position: absolute; left: 0; bottom: var(--sp-2); height: 6px; background: var(--c-ink-800); width: 25%; }
+  .numbers__list .numrow:nth-child(2)::after { width: 50%; }
+  .numbers__list .numrow:nth-child(3)::after { width: 75%; }
+  .numbers__list .numrow:nth-child(4)::after { width: 100%; background: var(--c-cyan-500); }
+}
+@media (min-width: 1200px) { .numbers__list { margin-top: calc(-2.2 * var(--step)); } } /* a lépcső jobb oldali, magas fokai a 250+ melletti üres térbe nőnek */
