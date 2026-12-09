@@ -240,7 +240,15 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .stair:nth-child(3) { margin-left: 24%; }
 }
 .stair__n { font-family: var(--font-giant); font-stretch: var(--stretch-giant); font-weight: 800; font-size: clamp(3.5rem, 2.5rem + 3vw, 6rem); line-height: .8; color: transparent; -webkit-text-stroke: var(--stroke-w) var(--c-ink-800); min-width: 1.1ch; }
-.stair:last-child .stair__n { color: var(--c-lime-500); -webkit-text-stroke-color: var(--c-ink-900); }
+/* Lépésszámok: alapból sötét körvonal; végtelenítve 1 mp-enként sorban egy szám pereme zöld (3 mp-es ciklus) */
+.stair__n { -webkit-text-stroke-width: 2px; animation: stair-glow 3s step-end infinite; }
+.stair:nth-child(2) .stair__n { animation-delay: 1s; }
+.stair:nth-child(3) .stair__n { animation-delay: 2s; }
+@keyframes stair-glow {
+  0% { -webkit-text-stroke-color: var(--c-lime-500); }
+  33.333% { -webkit-text-stroke-color: var(--c-ink-800); }
+  100% { -webkit-text-stroke-color: var(--c-ink-800); }
+}
 .stair h3 { font-size: var(--fs-xl); line-height: 1.15; padding-top: var(--sp-1); }
 .stair p { margin-top: var(--sp-3); color: var(--color-text-muted); max-width: 40ch; }
 .how__rules { margin-top: var(--section-y); row-gap: var(--sp-8); }
