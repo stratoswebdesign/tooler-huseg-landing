@@ -9,7 +9,7 @@ Minden kép a Megrendelő (GranTOOL Kft. / TOOLER) saját felületeiről szárma
 | tile-szerszamtarto-900.webp | Jutalmak: 3 ajándék | https://www.grantool.hu/assets/images/banners/10_Szerszambefogas_megmunkalokozpont_1920x800.jpg |
 | tile-termekek-1400.webp | Jutalmak: szakértői segítség | https://www.grantool.hu/assets/img/content/grantool_termekek_1920x800.jpg |
 | satu-megfogas-1600/800.webp | Hogyan működik – fotósáv | https://www.grantool.hu/assets/images/banners/8_Munkadarab_megfogas_megmunkalokozpont_1920x800.jpg |
-| grantool-csapat-840.webp | Rólunk – csapatfotó | https://huseg.tooler.com/wp-content/uploads/2025/12/GT-Section-7-Kep-2.png (a régi keret és GranTOOL-címke levágva) |
+| grantool-csapat-lepcso-1000/600.webp | Rólunk – csapatfotó | Artúr küldte a projektbe 2026-12-09 (lépcsős csoportkép), 4:5-re vágva |
 | final-esztergalas-1920/960.webp | Záró szekció háttér | https://www.grantool.hu/assets/img/content/rolunk_1920x800.jpg |
 
 A GranTOOL Facebook-oldaláról nem töltöttünk le képet (bejelentkezés kell hozzá). Ha onnan friss csapat- vagy rendezvényfotót szeretnétek, töltsétek fel ide, és cseréljük.

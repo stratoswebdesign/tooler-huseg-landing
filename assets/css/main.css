@@ -426,9 +426,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* Rólunk: csapatfotó */
 .about__photo { position: relative; grid-column: 1 / -1; margin-bottom: var(--sp-10); }
 .about__photo img { width: 100%; height: auto; border-radius: var(--radius-card); }
+@media (max-width: 899px) { .about__photo img { max-width: 520px; } }
 .about__photo figcaption { margin-top: var(--sp-3); font-family: var(--font-label); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .12em; color: var(--c-ink-300); }
 @media (min-width: 900px) {
-  .about__photo { grid-column: 1 / span 6; grid-row: 1; align-self: center; margin-bottom: 0; }
+  .about__photo { grid-column: 1 / span 5; grid-row: 1; align-self: center; margin-bottom: 0; }
   .about__body { grid-row: 1; }
 }
 
