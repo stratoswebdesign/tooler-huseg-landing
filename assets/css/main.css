@@ -87,6 +87,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .site-header { position: absolute; top: 0; left: 0; right: 0; z-index: var(--z-header); color: var(--c-white); }
 .site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-6); min-height: 84px; }
 .brand { display: inline-flex; align-items: baseline; gap: var(--sp-3); text-decoration: none; }
+.brand { align-items: center; }
+.brand__logo { display: block; height: 15px; width: auto; }
+@media (min-width: 720px) { .brand__logo { height: 18px; } }
 .brand__wordmark { font-family: var(--font-display); font-weight: var(--fw-black); font-size: 1.375rem; letter-spacing: .18em; color: var(--c-cyan-500); }
 .brand__tag { font-family: var(--font-label); font-size: var(--fs-xs); color: var(--c-ink-300); }
 .site-nav { display: none; gap: var(--sp-8); font-family: var(--font-label); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .12em; }

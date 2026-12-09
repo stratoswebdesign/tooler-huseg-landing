@@ -47,11 +47,12 @@ Az ajánlat szerint a jövő évi feltételeket és friss számokat a Megrendel�
 5. **Statisztikák:** a 250+ partner / 1 000+ kupon / 25 M Ft+ a **2025-ös** adat, „2025-ben” címkével. Frissítendő a 2026-os számokra.
 6. **Ügyfélvélemények:** helyőrzők. Kitalált véleményt nem teszünk élesbe – valós, hozzájárulással közölhető idézetek kellenek.
 7. **Kupon beváltás módja** (GYIK) – a pontos folyamatot a Megrendelő erősíti meg.
-8. **Logó:** a hivatalos `tooler_vil_kek_logo.svg` még nincs a repóban; addig szöveges „TOOLER” wordmark áll a helyén.
+8. ~~Logó~~ – kész: a hivatalos vektoros logó (`assets/img/tooler-logo.svg`) a huseg.tooler.com-ról.
 
 ## Élesítés előtti teendők (ajánlat 05–07. tétel)
 
-- [ ] Logó (`assets/img/tooler-logo.svg`) és OG-kép (`assets/img/og-image.jpg`, 1200×630) feltöltése
+- [x] Logó (`assets/img/tooler-logo.svg`)
+- [ ] OG-kép (`assets/img/og-image.jpg`, 1200×630) feltöltése
 - [ ] Fotók WebP-ben, max. 1600 px, beszédes `alt` szöveggel
 - [ ] GA4 (`gtag.js`) és Meta Pixel snippet a `<head>`-be a meglévő fiókazonosítókkal, a tooler.com sütikezelőjéhez igazítva
 - [ ] GA4-ben a `join_click` esemény kulcseseménnyé (konverzió) jelölése
