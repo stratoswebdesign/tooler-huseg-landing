@@ -76,6 +76,23 @@
     counters.forEach((c) => cio.observe(c));
   }
 
+  /* ---------- 4b. Határidő-sáv: a zöld vonal a hátralévő időt mutatja ---------- */
+  const dl = document.querySelector('[data-deadline]');
+  if (dl) {
+    const end = new Date(dl.dataset.deadline).getTime();
+    const start = new Date(dl.dataset.deadlineStart).getTime();
+    const bar = dl.querySelector('[role="progressbar"]');
+    const leftEl = dl.querySelector('[data-deadline-left]');
+    const now = Date.now();
+    const pct = Math.round(Math.min(Math.max((end - now) / (end - start), 0), 1) * 100);
+    dl.style.setProperty('--left', pct + '%');
+    if (bar) bar.setAttribute('aria-valuenow', String(pct));
+    if (leftEl) {
+      const days = Math.ceil((end - now) / 86400000);
+      leftEl.textContent = days > 1 ? `Még ${days} nap` : days === 1 ? 'Ma van az utolsó nap' : 'A jelentkezés lezárult';
+    }
+  }
+
   /* ---------- 4. Visszaszámláló a jelentkezési határidőig ---------- */
   const cd = document.querySelector('[data-countdown]');
   if (cd) {

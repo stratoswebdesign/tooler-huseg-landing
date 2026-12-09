@@ -318,15 +318,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .state--2 .state__v { padding-left: 12%; }
   .terms__head { grid-column: 1 / span 9; }
 }
-.stamp {
-  position: absolute; z-index: 2; right: var(--gutter); top: calc(var(--section-y) - var(--sp-6));
-  display: grid; place-items: center; text-align: center; width: 190px; height: 190px; border-radius: 50%;
-  background: var(--c-lime-500); color: var(--c-ink-900); border: 3px solid var(--c-ink-900); box-shadow: 0 18px 40px -18px rgba(15, 34, 38, .6);
-  transform: rotate(-12deg); font-family: var(--font-label); font-size: 11px; text-transform: uppercase; letter-spacing: .12em; line-height: 1.3;
-}
-.stamp strong { display: block; font-family: var(--font-giant); font-stretch: var(--stretch-giant); font-weight: 800; font-size: 2.6rem; letter-spacing: 0; line-height: .9; margin-block: 4px; }
-@media (max-width: 899px) { .stamp { position: relative; right: auto; top: auto; margin: 0 var(--sp-5) var(--sp-8) auto; width: 150px; height: 150px; } .stamp strong { font-size: 2.1rem; } }
-
 /* ---------- 17. GYIK – ragadós óriáscím + vonalas lista ---------- */
 .faq__side { grid-column: 1 / -1; margin-bottom: var(--sp-10); }
 @media (min-width: 900px) { .faq__side { grid-column: 1 / span 4; position: sticky; top: var(--sp-12); align-self: start; } }
@@ -458,11 +449,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .hero .btn--line { border-bottom-color: var(--c-lime-500); }
 .hero .btn--line:hover { color: var(--c-lime-500); }
 
-/* ---------- 26. Határidő-bélyegző: a GranTOOL-logó fogaskereke (grantool.hu vektoros ikonja), a szöveg a belső ellipszisben ---------- */
-.stamp { width: 340px; height: 340px; font-size: 11px; top: calc(var(--section-y) - 110px); background: none; border: 0; border-radius: 0; box-shadow: none; transform: none; color: var(--c-ink-900); display: block; }
-.stamp__gear { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--c-lime-500); filter: drop-shadow(0 12px 18px rgba(15, 34, 38, .25)); }
-.stamp > span { position: absolute; z-index: 1; left: 51%; top: 47.5%; transform: translate(-50%, -50%) rotate(-38deg); line-height: 1.15; }
-.stamp strong { font-size: 2.5rem; margin-block: 2px; }
-.stamp { font-size: 12px; }
-@media (min-width: 900px) and (max-width: 1179px) { .stamp { width: 270px; height: 270px; top: calc(var(--section-y) - 70px); font-size: 10px; } .stamp strong { font-size: 2rem; } }
-@media (max-width: 899px) { .stamp { width: 240px; height: 240px; top: auto; font-size: 9px; } .stamp strong { font-size: 1.75rem; } }
+/* ---------- 26. Határidő-sáv: tipográfiai sor + hátralévő időt mutató hajszálvonal ---------- */
+.deadline { margin-bottom: calc(var(--section-y) * .6); }
+.deadline__row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--sp-2) var(--sp-6); padding-bottom: var(--sp-4); border-bottom: 1px solid var(--c-ink-200); }
+.deadline__label { font-family: var(--font-label); font-size: var(--fs-xs); font-weight: var(--fw-semibold); text-transform: uppercase; letter-spacing: .12em; color: var(--c-ink-500); }
+.deadline__date { font-weight: 800; font-size: clamp(1.75rem, 1.2rem + 2.4vw, 3.25rem); line-height: 1; letter-spacing: -.01em; color: var(--c-ink-900); white-space: nowrap; }
+.deadline__bar { position: relative; height: 3px; margin-top: -2px; background: transparent; overflow: hidden; }
+.deadline__fill { position: absolute; inset: 0 auto 0 0; width: var(--left, 100%); background: var(--c-lime-500); transition: width 1.2s var(--ease-out, ease-out); }
+.deadline__left { margin-top: var(--sp-3); font-family: var(--font-label); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .1em; color: var(--c-ink-500); text-align: right; min-height: 1.4em; }

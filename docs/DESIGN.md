@@ -30,7 +30,7 @@ A tooler.com gombjai (`.btn-tooler-primary`): világoskék (#58D2ED) kitöltés,
 - Felirat: sötét ink-900 a fehér helyett, mert a fehér a világoskéken 1,8:1 – nem akadálymentes; a sötét 10:1.
 - Hover: #35C9E9 + enyhe emelés és kék fény.
 - Sarkok: gomb 7 px, bento/adatlap 15 px, új `.tag` szalagcímke (`border-radius: 0 0 15px 0`).
-- A lime zöld szerepe: jutalom és cél (2% fődíj, idővonal célja, futószalag, határidő-bélyegző).
+- A lime zöld szerepe: jutalom és cél (2% fődíj, idővonal célja, futószalag, határidő-sáv hajszálvonala).
 
 ## Tipográfia: a TOOLER arculatából (2026-12-09)
 
@@ -59,7 +59,7 @@ Visszajelzés az első verzióra: „túl biztonságos, AI-elrendezés”. A v1 
 | Idővonal | pontok egy vonalon | teljes szélességű sáv óriás szavakkal, a cél (2%) lime oszlop |
 | Vélemények | 3 kártya | egy óriás idézet + kifutó idézőjel, két kisebb alatta |
 | CTA sáv | doboz gombbal | az egész lime sáv egy link: „LÉPJ BE →” plakátméretben |
-| Feltételek | 3 középre zárt doboz | három óriás kijelentés lépcsőzetesen + elforgatott határidő-bélyegző |
+| Feltételek | 3 középre zárt doboz | három óriás kijelentés lépcsőzetesen + tipográfiai határidő-sáv a szekció tetején |
 | GYIK | középre zárt kártyák | ragadós óriás „GYIK” balra, számozott vonalas lista jobbra |
 
 Új eszközök: Big Shoulders Display (ipari kondenzált óriásbetű), `--fs-mega`/`--fs-ultra` lépték, körvonalas (`-webkit-text-stroke`) display, 0 px sarkok, kemény eltolt árnyék a gombokon, ferde futószalag.
@@ -125,3 +125,6 @@ Az arculat az élő oldalról és a TOOLER logóból jön: `#173036` mélytürki
 - Billentyűzet: skip link, látható fókusz, a rejtett sticky CTA nem fókuszálható.
 - JS nélkül is teljes tartalom (progresszív javítás).
 - Nincs külső JS könyvtár; CSS ~20 KB, JS ~5 KB tömörítés nélkül.
+
+## Határidő-sáv (2026-12-09)
+A fogaskerekes/kör alakú határidő-bélyegzőt Artúr elvetette. Helyette a Feltételek szekció tetején teljes szélességű, dísz és forgatás nélküli sor: balra „Jelentkezési határidő” címke, jobbra Open Sans 800 dátum, alatta zöld hajszálvonal, amelynek hossza a hátralévő idő aránya (kezdet: `data-deadline-start`, vége: `data-deadline`; mindkettő `data-todo`, a Megrendelőtől kell). Alatta „Még X nap” szöveg (JS).
