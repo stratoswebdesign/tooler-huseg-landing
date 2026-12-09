@@ -22,6 +22,12 @@ Keretrendszer és build nélküli, sima HTML/CSS/JS (ajánlat 04. tétel: egyedi
 npx serve .        # vagy: python3 -m http.server 8080
 ```
 
+## Előnézet (GitHub Pages)
+
+Élő előnézet: https://stratoswebdesign.github.io/tooler-huseg-landing/ · design rendszer: https://stratoswebdesign.github.io/tooler-huseg-landing/design-system.html
+Beállítás: Settings → Pages → Source: *Deploy from a branch*, `main` / `(root)`. Minden push a `main`-re automatikusan frissíti. A `.nojekyll` fájl kikapcsolja a Jekyll-feldolgozást.
+Az éles huseg.tooler.com-ra kötés (CNAME) csak a Megrendelő jóváhagyása és a végleges tartalom után.
+
 ## Szerkesztés gyorsan
 
 - **Arculat / színek / betűk:** csak `assets/css/tokens.css`.
