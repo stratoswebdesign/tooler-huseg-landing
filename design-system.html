@@ -15,15 +15,15 @@
     .ds { padding-block: var(--sp-16); border-bottom: 2px solid var(--c-ink-800); }
     .ds h2 { font-size: var(--fs-2xl); text-transform: uppercase; margin-top: var(--sp-3); }
     .ds .intro { margin-top: var(--sp-3); color: var(--color-text-muted); max-width: 70ch; }
-    .ds h3.sub { margin: var(--sp-12) 0 var(--sp-4); font-family: var(--font-mono); font-size: var(--fs-xs); font-weight: 500; text-transform: uppercase; letter-spacing: var(--tracking-label); color: var(--c-ink-500); }
+    .ds h3.sub { margin: var(--sp-12) 0 var(--sp-4); font-family: var(--font-label); font-size: var(--fs-xs); font-weight: 500; text-transform: uppercase; letter-spacing: var(--tracking-label); color: var(--c-ink-500); }
     .sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 3px; background: var(--c-ink-800); border: 3px solid var(--c-ink-800); }
     .sw div { background: #fff; }
     .sw i { display: block; height: 96px; }
     .sw p { padding: var(--sp-3); font-size: var(--fs-xs); line-height: 1.4; }
     .sw b { display: block; font-size: var(--fs-sm); }
-    .sw code { font-family: var(--font-mono); color: var(--c-ink-500); }
+    .sw code { font-family: var(--font-label); color: var(--c-ink-500); }
     .trow { display: grid; grid-template-columns: 180px 1fr; gap: var(--sp-6); align-items: baseline; padding-block: var(--sp-4); border-bottom: 1px solid var(--c-ink-200); overflow: hidden; }
-    .trow code { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--c-ink-500); }
+    .trow code { font-family: var(--font-label); font-size: var(--fs-xs); color: var(--c-ink-500); }
     .demo { display: flex; flex-wrap: wrap; gap: var(--sp-6); align-items: center; padding: var(--sp-8); }
     .demo--ink { background: var(--c-ink-800); color: #fff; }
     .rules2 { display: grid; gap: var(--sp-8); }
@@ -84,14 +84,14 @@
 
 <section class="ds"><div class="wrap">
   <span class="label"><b>03</b> Tipográfia</span>
-  <h2>Négy betű, három szerep</h2>
-  <p class="intro">Big Shoulders Display (ipari, kondenzált): óriásszámok, plakátszavak. Montserrat 900 (márkabetű): plakátcímek, gyakran dőlt kiemeléssel. Hanken Grotesk: folyószöveg. JetBrains Mono: címkék, adatok. Mind önkiszolgált (assets/fonts), külső kérés nélkül.</p>
-  <div class="trow"><code>.giant · --fs-mega</code><span class="giant" style="font-size: var(--fs-mega);">2%</span></div>
+  <h2>Egy család: Open Sans</h2>
+  <p class="intro">A tooler.com arculati betűje az Open Sans (400 / 600 / 800), ezt hoztuk át, egyetlen változó betűként. A merészséget a lépték és a szélesség adja: óriásszámok és plakátszavak ExtraBold <b>kondenzált</b> (font-stretch 75%) vágásban, plakátcímek ExtraBold, kiemelés dőlt ExtraBold, címkék SemiBold nagybetűs ritkítással – ahogy a tooler.com fejlécében a „SZERSZÁMOK &amp; AKCIÓK”. Önkiszolgálva (assets/fonts), külső kérés nélkül.</p>
+  <div class="trow"><code>.giant · 800 · 75% · --fs-mega</code><span class="giant" style="font-size: var(--fs-mega);">2%</span></div>
   <div class="trow"><code>.giant.outline</code><span class="giant outline outline--ink" style="font-size: clamp(4rem, 2rem + 6vw, 9rem);">Szakértő</span></div>
-  <div class="trow"><code>.poster · --fs-4xl</code><span class="poster">Ezzel díjazzuk <em>a hűségedet.</em></span></div>
-  <div class="trow"><code>h3 · --fs-xl</code><span style="font-family:var(--font-display);font-weight:900;font-size:var(--fs-xl);text-transform:uppercase;">Év végi szerszámbónusz</span></div>
+  <div class="trow"><code>.poster · 800 · --fs-4xl</code><span class="poster">Ezzel díjazzuk <em>a hűségedet.</em></span></div>
+  <div class="trow"><code>h3 · --fs-xl</code><span style="font-family:var(--font-display);font-weight:800;font-size:var(--fs-xl);text-transform:uppercase;">Év végi szerszámbónusz</span></div>
   <div class="trow"><code>body · --fs-base</code><span>Folyószöveg, 17 px, 1.6 sormagasság. Rövid bekezdések, tegező, aktív igék.</span></div>
-  <div class="trow"><code>.label</code><span class="label"><b>04</b> Hogyan működik?</span></div>
+  <div class="trow"><code>.label · 600 · nagybetű</code><span class="label"><b>04</b> Hogyan működik?</span></div>
 </div></section>
 
 <section class="ds"><div class="wrap">
@@ -113,7 +113,7 @@
   <div class="state" style="margin-top: var(--sp-8);"><span class="state__v">0 Ft</span><p class="state__t"><strong>Belépési díj.</strong> Nagy kijelentés + magyarázat a jobb hasábban.</p></div>
 
   <h3 class="sub">Indexsor (.who__row) – hoverre invertál</h3>
-  <div class="who__list"><article class="who__row"><span class="who__idx">A /</span><h3 class="who__role">Beszerző</h3><div class="who__text"><p>Leírás a jobb oldali hasábban.</p><q>Idézet dőlt Montserrat 900-zal.</q></div></article></div>
+  <div class="who__list"><article class="who__row"><span class="who__idx">A /</span><h3 class="who__role">Beszerző</h3><div class="who__text"><p>Leírás a jobb oldali hasábban.</p><q>Idézet dőlt Open Sans ExtraBolddal.</q></div></article></div>
 
   <h3 class="sub">Bento csempék (.bento / .tile)</h3>
   <div class="sec--ink-deep" style="padding: var(--sp-6);">

@@ -1,5 +1,18 @@
 # Design döntések – „Precíziós” vonal
 
+## Tipográfia: a TOOLER arculatából (2026-12-09)
+
+A tooler.com egyetlen betűcsaládot használ: **Open Sans** (400 folyószöveg, 600 menü/gomb/címke, 800 kiemelés), a fejlécben és a menüben nagybetűs, ritkított SemiBold címkékkel („SZERSZÁMOK & AKCIÓK”), a kategóriacímek cyan színnel. Ezt hoztuk át, a v2 merész kompozícióját megtartva:
+
+| Szerep | Előtte | Most (Open Sans) |
+|---|---|---|
+| Óriásszámok, plakátszavak | Big Shoulders Display 900 | ExtraBold 800, **kondenzált** (font-stretch 75%) |
+| Plakátcímek, dőlt kiemelés | Montserrat 900 | ExtraBold 800 / dőlt 800 |
+| Címkék, adatok | JetBrains Mono | SemiBold 600, nagybetűs, ritkított (mint a tooler.com) |
+| Folyószöveg | Hanken Grotesk | Regular 400 / SemiBold 600 |
+
+Egy változó betűfájl (4 woff2, ~290 KB az eddigi ~790 KB helyett). A plakátsorköz .94 lett, hogy a nagybetűs ékezetek (Á, É, Ő) ne ütközzenek.
+
 ## v2 (2026-12-09): merészebb, szerkesztőségi kompozíció
 
 Visszajelzés az első verzióra: „túl biztonságos, AI-elrendezés”. A v1 a szokásos sémát követte (középre zárt cím + egyforma kártyák rácsa minden szekcióban). A v2 ezt szerkezetileg töri meg:

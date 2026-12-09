@@ -55,14 +55,17 @@
   --color-focus:         var(--c-cyan-500);
 
   /* ---- Tipográfia ----
-     Montserrat: márkabetű, címsorok (az élő oldalról átvéve)
-     Hanken Grotesk: folyószöveg – jól olvasható, semleges
-     JetBrains Mono: technikai címkék, számok – a CNC/műszaki rajz hangulat */
-  --font-display: "Montserrat", system-ui, sans-serif;
-  /* Big Shoulders Display: ipari, kondenzált óriásbetű – számok, plakátszavak */
-  --font-giant: "Big Shoulders Display", "Montserrat", Impact, sans-serif;
-  --font-body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+     A tooler.com arculati betűje: Open Sans – egyetlen család, három szerepben.
+     - display: Open Sans ExtraBold (800), plakátcímek, dőlt 800 kiemelés
+     - giant: Open Sans ExtraBold KONDENZÁLT (font-stretch 75%) – óriásszámok, plakátszavak
+     - label: Open Sans SemiBold (600) nagybetűs, ritkított – mint a tooler.com
+       fejlécében a „SZERSZÁMOK & AKCIÓK” és a menüpontok
+     - body: Open Sans Regular (400) / SemiBold (600) */
+  --font-display: "Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-giant: "Open Sans", "Arial Narrow", sans-serif;
+  --stretch-giant: 75%;
+  --font-label: "Open Sans", system-ui, sans-serif;
+  --font-body: "Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* Fluid típusskála (360px → 1280px) */
   --fs-xs:   0.8125rem;                              /* 13 */
@@ -82,16 +85,16 @@
   --fw-medium: 500;
   --fw-semibold: 600;
   --fw-bold: 700;
-  --fw-black: 800;
+  --fw-black: 800;   /* Open Sans maximum */
 
   --lh-tight: 1.08;
-  --lh-poster: .86;
+  --lh-poster: .94;   /* Open Sans ékezetekhez (Á, É, Ő) kell a levegő */
   --lh-snug: 1.25;
   --lh-body: 1.6;
 
   --tracking-label: .14em;
   --tracking-tight: -.02em;
-  --tracking-poster: -.045em;
+  --tracking-poster: -.035em;
 
   /* ---- Térköz (4px alap) ---- */
   --sp-1: .25rem;  --sp-2: .5rem;   --sp-3: .75rem;  --sp-4: 1rem;

@@ -10,7 +10,7 @@ Készítette: Stratos Webdesign.
 | `index.html` | A landing oldal – teljes struktúra, átdolgozott szöveg, SEO, OG, strukturált adat |
 | `design-system.html` | Élő styleguide: színek, tipográfia, térköz, komponensek, szabályok |
 | `assets/css/tokens.css` | **Design tokenek** – minden szín, méret, betű, árnyék itt él |
-| `assets/css/fonts.css` + `assets/fonts/` | Önkiszolgált betűk (Big Shoulders Display, Montserrat, Hanken Grotesk, JetBrains Mono – SIL OFL), külső kérés nélkül |
+| `assets/css/fonts.css` + `assets/fonts/` | A tooler.com arculati betűje, az Open Sans, változó betűként (súly 300–800, szélesség 75–100%), önkiszolgálva |
 | `assets/css/main.css` | Alap, komponensek, szekciók (csak tokeneket használ) |
 | `assets/js/main.js` | CTA URL + UTM, GA4/Meta események, számlálók, visszaszámláló, GYIK, mobil sticky CTA |
 | `assets/img/` | Favicon; ide kerül a logó, OG-kép és a fotók |
