@@ -487,7 +487,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* ---------- 28. Számok: balról jobbra emelkedő lépcső (oszlopdiagram-szerű) ---------- */
 .numbers__list { --step: 56px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; column-gap: var(--sp-3); margin-top: var(--sp-12); border-bottom: 2px solid var(--c-ink-800); }
-.numbers__list .numrow { display: flex; flex-direction: column; justify-content: flex-start; gap: var(--sp-3); padding: var(--sp-5) var(--sp-5) var(--sp-6); border: 0; border-top: 3px solid var(--c-ink-800); background: var(--c-ink-100); border-radius: 0 0 0 0; }
+.numbers__list .numrow { display: flex; flex-direction: column; justify-content: flex-start; gap: var(--sp-3); padding: var(--sp-5) var(--sp-5) var(--sp-6); border: 0; border-top: 3px solid var(--c-ink-800); background: var(--c-ink-100); border-radius: var(--radius-card) var(--radius-card) 0 0; }
 .numbers__list .numrow:last-child { border-bottom: 0; }
 .numbers__list .numrow:nth-child(1) { min-height: calc(160px + 0 * var(--step)); }
 .numbers__list .numrow:nth-child(2) { min-height: calc(160px + 1 * var(--step)); }
