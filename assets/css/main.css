@@ -432,12 +432,16 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .about__body { grid-row: 1; }
 }
 
-/* Záró: esztergálás-fotó a háttérben */
-.final::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(90deg, rgba(23, 48, 54, .96) 0%, rgba(23, 48, 54, .88) 55%, rgba(23, 48, 54, .7) 100%), url("../img/photos/final-esztergalas-1920.webp") center / cover no-repeat;
-}
-@media (max-width: 899px) { .final::before { background: linear-gradient(180deg, rgba(23, 48, 54, .93), rgba(23, 48, 54, .9)), url("../img/photos/final-esztergalas-960.webp") center / cover no-repeat; } }
+/* Záró + footer: egy közös, folytonos esztergálás-fotó háttér; lefelé sötétedik, hogy a footer olvasható maradjon */
+.final-zone { position: relative; isolation: isolate; color: var(--c-white);
+  background: linear-gradient(180deg, rgba(15, 34, 38, 0) 0%, rgba(15, 34, 38, 0) 45%, rgba(15, 34, 38, .75) 78%, rgba(15, 34, 38, .92) 100%),
+    linear-gradient(90deg, rgba(23, 48, 54, .96) 0%, rgba(23, 48, 54, .88) 55%, rgba(23, 48, 54, .7) 100%),
+    url("../img/photos/final-esztergalas-1920.webp") center 35% / cover no-repeat var(--c-ink-900); }
+@media (max-width: 899px) { .final-zone { background: linear-gradient(180deg, rgba(23, 48, 54, .93) 0%, rgba(23, 48, 54, .9) 45%, rgba(15, 34, 38, .96) 75%), url("../img/photos/final-esztergalas-960.webp") center top / cover no-repeat var(--c-ink-900); } }
+.final-zone .final, .final-zone .site-footer { background: transparent; }
+.final-zone .final { overflow: visible; }
+.final-zone .site-footer__bottom { border-top-color: rgba(255, 255, 255, .14); }
+.final-zone .site-footer h2 { color: var(--c-ink-300); }
 .final .wrap { position: relative; }
 .final__ghost { display: none; }
 
