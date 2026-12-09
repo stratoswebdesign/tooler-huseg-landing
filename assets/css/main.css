@@ -469,3 +469,20 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @keyframes deadline-pulse { 0% { transform: translateX(-100%); } 70%, 100% { transform: translateX(260%); } }
 @media (prefers-reduced-motion: reduce) { .deadline__fill::after { animation: none; display: none; } }
 .deadline__left { margin-top: var(--sp-3); font-family: var(--font-label); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .1em; color: var(--c-ink-500); text-align: right; min-height: 1.4em; }
+
+/* ---------- 27. Lebegő footer-kártya: majdnem teljes szélességű, lekerekített „widget” a záró háttér fölött, görgetéskor felúszik ---------- */
+.final-zone { padding-bottom: var(--sp-4); }
+.final-zone .site-footer {
+  position: relative; margin-inline: var(--sp-4); padding: var(--sp-12) 0 var(--sp-8);
+  border-radius: 28px; border: 1px solid rgba(255, 255, 255, .1);
+  background: rgba(12, 28, 32, .78); -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2);
+  box-shadow: 0 -2px 0 rgba(255, 255, 255, .04) inset, 0 40px 80px -30px rgba(0, 0, 0, .7), 0 -24px 60px -30px rgba(0, 0, 0, .5);
+}
+.final-zone .site-footer__bottom { margin-top: var(--sp-8); }
+@media (min-width: 900px) { .final-zone { padding-bottom: var(--sp-6); } .final-zone .site-footer { margin-inline: var(--sp-6); padding-top: var(--sp-16); } }
+@media (max-width: 1023px) { .final-zone { padding-bottom: calc(var(--sp-4) + 72px); } .final-zone .site-footer { padding-bottom: var(--sp-8); } }
+@media (max-width: 599px) { .final-zone .site-footer { margin-inline: var(--sp-3); border-radius: 22px; padding-top: var(--sp-10); } }
+/* felúszás: JS teszi rá a .footer-float osztályt, a .is-in-nel érkezik meg */
+.site-footer.footer-float { opacity: 0; transform: translateY(80px) scale(.97); transition: opacity 700ms var(--ease-out), transform 900ms var(--ease-out); }
+.site-footer.footer-float.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .site-footer.footer-float { opacity: 1; transform: none; transition: none; } }

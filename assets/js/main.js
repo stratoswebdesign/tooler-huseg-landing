@@ -76,6 +76,16 @@
     counters.forEach((c) => cio.observe(c));
   }
 
+  /* ---------- 4c. Lebegő footer-kártya: görgetéskor felúszik ---------- */
+  const foot = document.querySelector('.final-zone .site-footer');
+  if (foot && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    foot.classList.add('footer-float');
+    const fio = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { foot.classList.add('is-in'); fio.disconnect(); } });
+    }, { threshold: 0.12 });
+    fio.observe(foot);
+  }
+
   /* ---------- 4b. Határidő-sáv: a zöld vonal a hátralévő időt mutatja ---------- */
   const dl = document.querySelector('[data-deadline]');
   if (dl) {
