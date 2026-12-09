@@ -449,3 +449,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .hero .btn--primary:hover { --btn-bg: #5cbf1c; --btn-bd: #5cbf1c; box-shadow: 0 12px 28px -12px rgba(107, 212, 37, .7); }
 .hero .btn--line { border-bottom-color: var(--c-lime-500); }
 .hero .btn--line:hover { color: var(--c-lime-500); }
+
+/* ---------- 26. Határidő-bélyegző: GranTOOL-fogaskerék (a logó fogaskerekéből újrarajzolva) ---------- */
+.stamp { width: 260px; height: 260px; font-size: 12px; top: calc(var(--section-y) - 80px); background: none; border: 0; border-radius: 0; box-shadow: none; color: var(--c-ink-900); }
+.stamp__gear { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--c-lime-500); filter: drop-shadow(0 14px 22px rgba(15, 34, 38, .35)); }
+.stamp > span { position: relative; z-index: 1; }
+.stamp strong { font-size: 2.8rem; }
+@media (max-width: 899px) { .stamp { width: 210px; height: 210px; } .stamp strong { font-size: 2.2rem; } .stamp > span { font-size: 10px; } }
