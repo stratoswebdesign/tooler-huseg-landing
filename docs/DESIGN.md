@@ -128,3 +128,6 @@ Az arculat az élő oldalról és a TOOLER logóból jön: `#173036` mélytürki
 
 ## Határidő-sáv (2026-12-09)
 A fogaskerekes/kör alakú határidő-bélyegzőt Artúr elvetette. Helyette a Feltételek szekció tetején teljes szélességű, dísz és forgatás nélküli sor: balra „Jelentkezési határidő” címke, jobbra Open Sans 800 dátum, alatta zöld hajszálvonal, amelynek hossza a hátralévő idő aránya (kezdet: `data-deadline-start`, vége: `data-deadline`; mindkettő `data-todo`, a Megrendelőtől kell). Alatta „Már csak X nap” szöveg (JS).
+
+## Ünnepi logó (2026-12-09)
+Fejlécben és footerben a `tooler-logo-karacsony.svg` (hósapka a betűkön + mikulássapka a T-n). Visszaállítás ünnepek után: index.html két `<img class="brand__logo brand__logo--xmas">` elemében `src` vissza `tooler-logo.svg`-re, `width="132" height="15"`, a `--xmas` osztály törölhető.
