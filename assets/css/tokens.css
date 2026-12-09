@@ -80,7 +80,8 @@
   --fs-3xl:  clamp(2.125rem, 1.5rem + 2.8vw, 3.75rem);
   --fs-stat: clamp(2.25rem, 1.7rem + 2.4vw, 3.5rem);
   /* Plakátlépték – a merész kompozíció alapja */
-  --fs-4xl:  clamp(2.75rem, 1.2rem + 6.6vw, 7.5rem);    /* hero/szekciócím */
+  --fs-section: clamp(1.875rem, 1.35rem + 2vw, 3rem);  /* szekciócím (normál lépték) */
+  --fs-4xl:  clamp(2.75rem, 1.2rem + 6.6vw, 7.5rem);    /* csak hero-léptékű cím */
   --fs-mega: clamp(6rem, 2rem + 17vw, 17rem);          /* óriásszámok */
   --fs-ultra: clamp(9rem, 2rem + 34vw, 34rem);         /* kifutó háttérszám */
 

@@ -50,12 +50,12 @@
   <h2>Öt szabály, ami a merészséget adja</h2>
   <div class="rules2" style="margin-top: var(--sp-8);">
     <ol>
-      <li><b>Lépték-ugrás.</b> Minden szekcióban van egy elem, ami 5–10× nagyobb a folyószövegnél (óriásszám, plakátszó). A közepes méret tilos.</li>
+      <li><b>Lépték: plakát csak a heróban.</b> A hero h1 óriás és nagybetűs; a szekciócímek normál méretűek (--fs-section). A kiemelő számok (lépések, feltételek, 2%) közepesen nagyok, de nem szekciónyi plakátok.</li>
       <li><b>Aszimmetria.</b> Semmi nincs középre zárva. A tartalom a 12 hasábos rácson eltolva ül (pl. 2/4, 6/4, 10/3), a lépések és kijelentések lépcsőzetesen beljebb csúsznak.</li>
-      <li><b>Kifutás és átfedés.</b> A háttérszámok (2%, 2006) kilógnak a képernyőből, a ferde futószalag átlóg két szekción, a bélyegző a cím fölé úszik.</li>
+      <li><b>Kifutás és átfedés.</b> A háttérszámok (2%) kilógnak a képernyőből, a ferde futószalag átlóg két szekción, a bélyegző a cím fölé úszik.</li>
     </ol>
     <ol start="4">
-      <li><b>Egy akció, egy szín.</b> A tooler.com-hoz igazodva minden gomb és a „Lépj be” sáv TOOLER világoskék. A lime zöld a jutalom és a cél (2%, fődíj, futószalag) színe.</li>
+      <li><b>Egy akció, egy szín.</b> A tooler.com-hoz igazodva minden gomb és a „Csatlakozom a programhoz” sáv TOOLER világoskék. A lime zöld a jutalom és a cél (2%, fődíj, futószalag) színe.</li>
       <li><b>Kártyák helyett vonalak.</b> Kártyarács helyett hajszálvonalak, indexsorok, bento-rács 3 px-es fugával. A sarkok a tooler.com formáit követik: gomb 7 px, csempe 15 px, „szalag” címke egy lekerekített sarokkal.</li>
     </ol>
   </div>
@@ -98,7 +98,8 @@
   <p class="intro">A tooler.com arculati betűje az Open Sans (400 / 600 / 800), ezt hoztuk át, egyetlen változó betűként. A merészséget a lépték és a szélesség adja: óriásszámok és plakátszavak ExtraBold <b>kondenzált</b> (font-stretch 75%) vágásban, plakátcímek ExtraBold, kiemelés dőlt ExtraBold, címkék SemiBold nagybetűs ritkítással – ahogy a tooler.com fejlécében a „SZERSZÁMOK &amp; AKCIÓK”. Önkiszolgálva (assets/fonts), külső kérés nélkül.</p>
   <div class="trow"><code>.giant · 800 · 75% · --fs-mega</code><span class="giant" style="font-size: var(--fs-mega);">2%</span></div>
   <div class="trow"><code>.giant.outline</code><span class="giant outline outline--ink" style="font-size: clamp(4rem, 2rem + 6vw, 9rem);">Szakértő</span></div>
-  <div class="trow"><code>.poster · 800 · --fs-4xl</code><span class="poster">Ezzel díjazzuk <em>a hűségedet.</em></span></div>
+  <div class="trow"><code>.hero h1 · 800 · nagybetűs · csak a heróban</code><span style="font-family:var(--font-display);font-weight:800;font-size:clamp(2rem,.9rem + 4.6vw,5.75rem);line-height:1.02;letter-spacing:-.03em;text-transform:uppercase;">Egész éves kedvezmények</span></div>
+  <div class="trow"><code>.poster · 800 · --fs-section · szekciócím</code><span class="poster">Mit kapsz <em>a programban?</em></span></div>
   <div class="trow"><code>h3 · --fs-xl</code><span style="font-family:var(--font-display);font-weight:800;font-size:var(--fs-xl);text-transform:uppercase;">Év végi szerszámbónusz</span></div>
   <div class="trow"><code>body · --fs-base</code><span>Folyószöveg, 17 px, 1.6 sormagasság. Rövid bekezdések, tegező, aktív igék.</span></div>
   <div class="trow"><code>.label · 600 · nagybetű</code><span class="label"><b>04</b> Hogyan működik?</span></div>
@@ -125,7 +126,7 @@
   <div class="state" style="margin-top: var(--sp-8);"><span class="state__v">0 Ft</span><p class="state__t"><strong>Belépési díj.</strong> Nagy kijelentés + magyarázat a jobb hasábban.</p></div>
 
   <h3 class="sub">Indexsor (.who__row) – hoverre invertál</h3>
-  <div class="who__list"><article class="who__row"><span class="who__idx">A /</span><h3 class="who__role">Beszerző</h3><div class="who__text"><p>Leírás a jobb oldali hasábban.</p><q>Idézet dőlt Open Sans ExtraBolddal.</q></div></article></div>
+  <div class="who__list"><article class="who__row"><span class="who__idx">A /</span><h3 class="who__role">Beszerzőknek</h3><div class="who__text"><p>Leírás a jobb oldali hasábban.</p><p class="who__key">Kulcsmondat félkövéren.</p></div></article></div>
 
   <h3 class="sub">Bento csempék (.bento / .tile)</h3>
   <div class="sec--ink-deep" style="padding: var(--sp-6);">
@@ -150,7 +151,7 @@
   </div>
 </div></section>
 
-<a class="megacta" href="#"><span class="wrap" style="display:block;"><span class="megacta__top"><span>.megacta – az egész sáv egy link (világoskék)</span><span>hover: #35c9e9, a nyíl elmozdul</span></span><span class="megacta__word">Lépj be<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span></a>
+<a class="megacta" href="#"><span class="wrap" style="display:block;"><span class="megacta__top"><span>.megacta – az egész sáv egy link (világoskék)</span><span>hover: #35c9e9, a nyíl elmozdul</span></span><span class="megacta__word">Csatlakozom a programhoz<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span></a>
 
 <section class="ds"><div class="wrap">
   <span class="label"><b>06</b> Szerkesztési szabályok</span>
@@ -165,7 +166,9 @@
     <div class="no"><h4>Így ne</h4><ul>
       <li>Ne térj vissza egyforma kártyák rácsára.</li>
       <li>Ne zárj középre címet + 3 kártyát – ez a „sablon” érzet forrása.</li>
-      <li>Ne tegyél CTA-t minden szekció végére (most: hero, Lépj be sáv, záró + fejléc + mobil sáv).</li>
+      <li><b>Óriás tipográfia csak a heróban.</b> Szekciócím: <code>.poster</code> (--fs-section, mondatszerű, nem csupa nagybetű). A hero CTA-ja görgetés nélkül látszik (asztali és mobil nézetben is).</li>
+      <li><b>Hangnem:</b> a tooler.com / grantool.hu stílusa – tegező, tárgyszerű, konkrét előnyök, szlogenek nélkül.</li>
+      <li>Ne tegyél CTA-t minden szekció végére (most: hero, középső CTA-sáv, záró + fejléc + mobil sáv).</li>
       <li>Ne legyen 2 óriáselem egy szekcióban – egymást ütik.</li>
       <li>Ne kerüljön élesbe kitalált vélemény vagy nem igazolt szám.</li>
     </ul></div>

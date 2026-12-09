@@ -1,5 +1,15 @@
 # Design döntések – „Precíziós” vonal
 
+## Visszafogott címek + tooler.com/grantool.hu hangnem (2026-12-09)
+
+Visszajelzés: „ne legyenek ilyen óriási címek, kivéve a hero sectionben, de a hero sectionben is a CTA feltétlen már megnyitáskor látszódjon”, a szövegek hangneme pedig a grantool.hu és a tooler.com legyen.
+
+- **Szekciócímek** (`.poster`): `--fs-section` (30–48 px), mondatszerű, nem csupa nagybetű, 1.12 sorköz. Az óriás, nagybetűs lépték csak a hero h1-ben maradt.
+- **Óriáselemek visszavéve**: „Kinek szól” szerepek, lépésszámok, feltétel-értékek, idővonal, számok, középső CTA-sáv (már nem plakátszó, hanem „Csatlakozom a programhoz” normál címméretben), GYIK („Gyakori kérdések” h2 a „GYIK” óriásszó helyett), záró cím egy sorban. A „2006” kifutó háttérszám kikerült.
+- **Hero**: nincs 100svh magasság. Sorrend: kicker → h1 → lead → CTA, mellette (desktop) / alatta (mobil) az adatlap. A h1 mérete `min(clamp(...), 8.4vh)`, így alacsony laptopkijelzőn is kisebb lesz. Ellenőrizve: 1440×900, 1366×768, 1280×720, 820×1180, 390×760, 375×667, 360×640, 375×553 (iPhone SE böngészősávval) – a CTA mindenhol görgetés nélkül látszik. A lead és a CTA nem animálódik be, azonnal látszik.
+- **Hangnem**: tegező, tárgyszerű, konkrét (tooler.com: „Csökkentsd a keresésre és beszerzésre fordított időt…”; grantool.hu: független forgalmazó, mérnöki tanácsadás, egyedi szerszámgyártás). Szlogenek („Mi egész évben jutalmazunk”, „Ne maradj ki ebből az évből”, „Lépj be”) helyett előny + feltétel kijelentő mondatokban. A „Kinek szól” kitalált idézetei helyett kulcsmondatok.
+- **Nyitott**: a grantool.hu szerint a cég 2004-ben alakult (egy 2026-os hír 20 éves jubileumot ír), az oldalon „2006 óta” szerepel → data-todo, a Megrendelő erősítse meg.
+
 ## Gombok és formák: a tooler.com arculatából (2026-12-09)
 
 A tooler.com gombjai (`.btn-tooler-primary`): világoskék (#58D2ED) kitöltés, 7 px sarok, Open Sans, kisbetűs felirat, árnyék nélkül; hoverre sötétebb kék (#35C9E9). Kártyák 15 px sarokkal, a kedvezménycímkék „szalag” formájúak (egy lekerekített sarok).
@@ -68,7 +78,7 @@ Az arculat az élő oldalról és a TOOLER logóból jön: `#173036` mélytürki
 
 ## Szekciósorrend és szerepük
 
-1. **Hero** – ígéret egy mondatban („Vásárolj havonta egyszer. Mi egész évben jutalmazunk.”) + adatlap-kártya a 2%-kal és élő visszaszámlálóval a határidőig (sürgetés, de nem tolakodó). **CTA #1**
+1. **Hero** – ígéret egy mondatban („Egész éves kedvezmények, 2% bónusz havi egy vásárlásért.”) + adatlap-kártya a 2%-kal és élő visszaszámlálóval a határidőig (sürgetés, de nem tolakodó). **CTA #1**
 2. **Statisztika sáv** – 6 animált szám, a hero alá „becsúszva” → azonnali hitelesség.
 3. **Kinek szól** – 3 célcsoport-blokk (ajánlat 02. tétel), mindegyik egy fájdalompontra válaszol.
 4. **Jutalmak** – 4 kártya, a 2% bónusz kiemelve (`reward--featured`).
