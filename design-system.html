@@ -40,7 +40,7 @@
   <div class="wrap">
     <span class="label"><b>Design rendszer</b> v2.0 · 2026. december</span>
     <h1 class="poster" style="margin-top: var(--sp-6);">TOOLER Hűségprogram <em>„Precíziós” v2.</em></h1>
-    <p style="margin-top: var(--sp-8); max-width: 60ch; color: var(--c-ink-200); font-size: var(--fs-lg);">Szerkesztőségi, plakátszerű kompozíció ipari karakterrel: óriás tipográfia, aszimmetrikus 12 hasábos rács, kifutó és körvonalas számok, kemény árnyékú „matrica” gombok. Minden érték az <code class="mono">assets/css/tokens.css</code>-ben.</p>
+    <p style="margin-top: var(--sp-8); max-width: 60ch; color: var(--c-ink-200); font-size: var(--fs-lg);">Szerkesztőségi, plakátszerű kompozíció ipari karakterrel: óriás tipográfia, aszimmetrikus 12 hasábos rács, kifutó és körvonalas számok, a tooler.com-ra hangolt világoskék gombok. Minden érték az <code class="mono">assets/css/tokens.css</code>-ben.</p>
     <p style="margin-top: var(--sp-8);"><a class="btn btn--line" href="index.html">← Vissza a landing oldalhoz</a></p>
   </div>
 </header>
@@ -55,8 +55,8 @@
       <li><b>Kifutás és átfedés.</b> A háttérszámok (2%, 2006) kilógnak a képernyőből, a ferde futószalag átlóg két szekción, a bélyegző a cím fölé úszik.</li>
     </ol>
     <ol start="4">
-      <li><b>Egy akció, egy szín.</b> A lime zöld a csatlakozás és a cél (2%) színe. Itt viszont teljes felületként is megjelenhet (futószalag, „Lépj be” sáv, fődíj csempe).</li>
-      <li><b>Kártyák helyett vonalak.</b> Kerekített kártyarács helyett hajszálvonalak, indexsorok, bento-rács 3 px-es fugával. Sarok: 0 px.</li>
+      <li><b>Egy akció, egy szín.</b> A tooler.com-hoz igazodva minden gomb és a „Lépj be” sáv TOOLER világoskék. A lime zöld a jutalom és a cél (2%, fődíj, futószalag) színe.</li>
+      <li><b>Kártyák helyett vonalak.</b> Kártyarács helyett hajszálvonalak, indexsorok, bento-rács 3 px-es fugával. A sarkok a tooler.com formáit követik: gomb 7 px, csempe 15 px, „szalag” címke egy lekerekített sarokkal.</li>
     </ol>
   </div>
 </div></section>
@@ -74,7 +74,7 @@
 <section class="ds"><div class="wrap">
   <span class="label"><b>03</b> Színek</span>
   <h2>Paletta</h2>
-  <p class="intro">Az élő huseg.tooler.com színeiből. Kontraszt: fehér az ink-800-on 13,9:1, ink-900 a lime-500-on 8,7:1, cyan-700 fehéren 5,6:1. A cyan-500 világos háttéren csak díszítés, szövegre a cyan-700 való.</p>
+  <p class="intro">Az élő huseg.tooler.com színeiből. Kontraszt: fehér az ink-800-on 13,9:1, ink-900 a lime-500-on 8,7:1, cyan-700 fehéren 5,6:1. A gombfelirat sötét (ink-900) a világoskéken: 10:1 – a tooler.com fehér feliratának 1,8:1-e nem akadálymentes. A cyan-500 világos háttéren szövegre nem való, ott a cyan-700.</p>
   <h3 class="sub">Ink · Cyan · Lime</h3>
   <div class="sw">
     <div><i style="background:var(--c-ink-950)"></i><p><b>Ink 950</b><code>#0a171a</code></p></div>
@@ -84,10 +84,10 @@
     <div><i style="background:var(--c-ink-200)"></i><p><b>Ink 200</b><code>#d3dcdd</code> vonalak</p></div>
     <div><i style="background:var(--c-paper)"></i><p><b>Paper</b><code>#f4fafa</code></p></div>
     <div><i style="background:var(--c-cyan-700)"></i><p><b>Cyan 700</b><code>#0a7189</code> szöveg</p></div>
-    <div><i style="background:var(--c-cyan-500)"></i><p><b>Cyan 500 ★</b><code>#53d1ed</code></p></div>
+    <div><i style="background:var(--c-cyan-500)"></i><p><b>Cyan 500 ★</b><code>#53d1ed</code> gomb / akció</p></div>
     <div><i style="background:var(--c-cyan-100)"></i><p><b>Cyan 100</b><code>#cbf1fa</code></p></div>
-    <div><i style="background:var(--c-lime-500)"></i><p><b>Lime 500 ★</b><code>#6bd425</code> akció</p></div>
-    <div><i style="background:var(--c-lime-600)"></i><p><b>Lime 600</b><code>#5bbd1c</code> hover</p></div>
+    <div><i style="background:var(--c-lime-500)"></i><p><b>Lime 500 ★</b><code>#6bd425</code> jutalom</p></div>
+    <div><i style="background:var(--c-cyan-450)"></i><p><b>Cyan 450</b><code>#35c9e9</code> gomb hover</p></div>
     <div><i style="background:var(--c-warning)"></i><p><b>Warning</b><code>#f2b705</code></p></div>
   </div>
 </div></section>
@@ -108,12 +108,14 @@
   <span class="label"><b>05</b> Komponensek</span>
   <h2>Építőelemek</h2>
 
-  <h3 class="sub">Gombok – kemény, eltolt árnyék</h3>
+  <h3 class="sub">Gombok – a tooler.com mintájára (világoskék, 7 px sarok, kisbetűs felirat)</h3>
   <div class="demo">
     <a class="btn btn--primary btn--xl" href="#">Csatlakozom <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    <a class="btn btn--outline" href="#">.btn--outline</a>
     <a class="btn btn--line" href="#">Másodlagos link</a>
+    <span class="tag">-80% · .tag</span><span class="tag tag--lime">.tag--lime</span><span class="tag tag--cyan">.tag--cyan</span>
   </div>
-  <div class="sec--ink demo"><a class="btn btn--primary" href="#">Sötéten: cyan árnyék</a><a class="btn btn--sm btn--primary" href="#">.btn--sm</a><span class="live">.live állapotjelző</span></div>
+  <div class="sec--ink demo"><a class="btn btn--primary" href="#">Sötéten is világoskék</a><a class="btn btn--sm btn--primary" href="#">.btn--sm</a><span class="live">.live állapotjelző</span></div>
 
   <h3 class="sub">Futószalag (.ticker)</h3>
   <div class="ticker" style="margin: var(--sp-8) 0;"><div class="ticker__track"><span class="ticker__item">2% év végi bónusz</span><span class="ticker__item">3 ajándék</span><span class="ticker__item">0 Ft belépés</span><span class="ticker__item">2% év végi bónusz</span><span class="ticker__item">3 ajándék</span><span class="ticker__item">0 Ft belépés</span></div></div>
@@ -148,7 +150,7 @@
   </div>
 </div></section>
 
-<a class="megacta" href="#"><span class="wrap" style="display:block;"><span class="megacta__top"><span>.megacta – az egész sáv egy link</span><span>hover: sötétebb, a nyíl elmozdul</span></span><span class="megacta__word">Lépj be<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span></a>
+<a class="megacta" href="#"><span class="wrap" style="display:block;"><span class="megacta__top"><span>.megacta – az egész sáv egy link (világoskék)</span><span>hover: #35c9e9, a nyíl elmozdul</span></span><span class="megacta__word">Lépj be<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span></a>
 
 <section class="ds"><div class="wrap">
   <span class="label"><b>06</b> Szerkesztési szabályok</span>
@@ -161,7 +163,7 @@
       <li>Új szín/méret csak tokenként.</li>
     </ul></div>
     <div class="no"><h4>Így ne</h4><ul>
-      <li>Ne térj vissza egyforma, kerekített kártyák rácsára.</li>
+      <li>Ne térj vissza egyforma kártyák rácsára.</li>
       <li>Ne zárj középre címet + 3 kártyát – ez a „sablon” érzet forrása.</li>
       <li>Ne tegyél CTA-t minden szekció végére (most: hero, Lépj be sáv, záró + fejléc + mobil sáv).</li>
       <li>Ne legyen 2 óriáselem egy szekcióban – egymást ütik.</li>

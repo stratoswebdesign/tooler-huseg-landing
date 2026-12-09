@@ -24,11 +24,12 @@
   --c-cyan-700: #0a7189;   /* szöveg világos háttéren (AA) */
   --c-cyan-600: #1fb3d3;
   --c-cyan-500: #53d1ed;
+  --c-cyan-450: #35c9e9;   /* tooler.com gomb hover */
   --c-cyan-300: #93e3f4;
   --c-cyan-100: #cbf1fa;
   --c-cyan-050: #eafafd;
 
-  /* ---- Szín: akció (TOOLER zöld) – KIZÁRÓLAG csatlakozás CTA ---- */
+  /* ---- Szín: jutalom/cél (TOOLER zöld) – a 2%, a fődíj, a cél kiemelése ---- */
   --c-lime-700: #4c9a17;
   --c-lime-600: #5bbd1c;
   --c-lime-500: #6bd425;
@@ -49,8 +50,10 @@
   --color-border:        var(--c-ink-200);
   --color-border-inverse: rgba(255, 255, 255, .12);
   --color-accent:        var(--c-cyan-500);
-  --color-action:        var(--c-lime-500);
-  --color-action-hover:  var(--c-lime-600);
+  /* A tooler.com mintájára az akció (gomb) színe a TOOLER világoskék */
+  --color-action:        var(--c-cyan-500);
+  --color-action-hover:  var(--c-cyan-450);
+  --color-reward:        var(--c-lime-500);
   --color-action-text:   var(--c-ink-900);
   --color-focus:         var(--c-cyan-500);
 
@@ -113,6 +116,10 @@
   --radius-md: 10px;
   --radius-lg: 16px;
   --radius-pill: 999px;
+  /* tooler.com formák */
+  --radius-btn: 7px;      /* gombok */
+  --radius-card: 15px;    /* kártyák, csempék */
+  --radius-tag: 0 0 15px 0; /* „szalag” címke – egy lekerekített sarok */
 
   /* ---- Árnyék ---- */
   --shadow-sm: 0 1px 2px rgba(15, 34, 38, .06), 0 1px 1px rgba(15, 34, 38, .04);

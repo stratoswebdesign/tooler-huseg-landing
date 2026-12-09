@@ -63,25 +63,35 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 @media (max-width: 899px) { .vlabel { display: none; } }
 
-/* ---------- 4. Gombok ---------- */
+/* ---------- 4. Gombok – a tooler.com gombjai alapján ----------
+   tooler.com: .btn-tooler-primary – világoskék kitöltés, 7 px sarok, Open Sans,
+   kisbetűs (nem csupa nagybetű) felirat, árnyék nélkül; hoverre sötétebb kék.
+   Eltérés: a felirat sötét (ink-900), mert a fehér a világoskéken nem éri el
+   az akadálymentes kontrasztot (1,8:1 vs. 10:1). */
 .btn {
   --btn-bg: transparent; --btn-fg: inherit; --btn-bd: currentColor;
-  display: inline-flex; align-items: center; justify-content: space-between; gap: var(--sp-6);
-  min-height: 56px; padding: var(--sp-3) var(--sp-6);
-  font-family: var(--font-display); font-size: var(--fs-sm); font-weight: var(--fw-black); letter-spacing: .06em; text-transform: uppercase;
-  text-decoration: none; white-space: nowrap; color: var(--btn-fg); background: var(--btn-bg); border: 2px solid var(--btn-bd); border-radius: 0; cursor: pointer;
-  transition: background-color var(--dur-base), color var(--dur-base), box-shadow var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-3);
+  min-height: 52px; padding: var(--sp-3) var(--sp-6);
+  font-family: var(--font-display); font-size: var(--fs-sm); font-weight: var(--fw-bold); letter-spacing: 0; text-transform: none;
+  text-decoration: none; white-space: nowrap; color: var(--btn-fg); background: var(--btn-bg); border: 1px solid var(--btn-bd); border-radius: var(--radius-btn); cursor: pointer;
+  transition: background-color var(--dur-base), color var(--dur-base), border-color var(--dur-base), box-shadow var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
 }
-.btn svg { width: 20px; height: 20px; transition: transform var(--dur-base) var(--ease-out); }
-.btn:hover svg { transform: translateX(5px); }
-/* Elsődleges: kemény, eltolt árnyék – ipari „matrica” hatás */
-.btn--primary { --btn-bg: var(--c-lime-500); --btn-fg: var(--c-ink-900); --btn-bd: var(--c-ink-900); box-shadow: 6px 6px 0 var(--c-ink-900); }
-.sec--ink .btn--primary, .sec--ink-deep .btn--primary, .site-header .btn--primary, .sticky-cta .btn--primary { --btn-bd: var(--c-lime-500); box-shadow: 6px 6px 0 var(--c-cyan-500); }
-.btn--primary:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--c-ink-900); }
-.sec--ink .btn--primary:hover, .sec--ink-deep .btn--primary:hover { box-shadow: 8px 8px 0 var(--c-cyan-500); }
-.btn--line { --btn-fg: currentColor; --btn-bd: transparent; padding-inline: 0; min-height: 44px; border-bottom: 2px solid var(--c-cyan-500); }
-.btn--sm { min-height: 40px; padding: var(--sp-2) var(--sp-4); font-size: var(--fs-xs); box-shadow: 4px 4px 0 var(--c-cyan-500) !important; }
-.btn--xl { min-height: 72px; padding: var(--sp-4) var(--sp-8); font-size: var(--fs-base); }
+.btn svg { width: 18px; height: 18px; transition: transform var(--dur-base) var(--ease-out); }
+.btn:hover svg { transform: translateX(4px); }
+.btn--primary { --btn-bg: var(--color-action); --btn-fg: var(--c-ink-900); --btn-bd: var(--color-action); }
+.btn--primary:hover { --btn-bg: var(--color-action-hover); --btn-bd: var(--color-action-hover); transform: translateY(-2px); box-shadow: 0 12px 28px -12px rgba(83, 209, 237, .75); }
+.btn--primary:active { transform: translateY(0); box-shadow: none; }
+.btn--outline { --btn-fg: currentColor; --btn-bd: var(--c-cyan-500); }
+.btn--outline:hover { --btn-bg: var(--c-cyan-500); --btn-fg: var(--c-ink-900); }
+.btn--line { --btn-fg: currentColor; --btn-bd: transparent; padding-inline: 0; min-height: 44px; border-radius: 0; border-bottom: 2px solid var(--c-cyan-500); }
+.btn--line:hover { color: var(--c-cyan-500); }
+.btn--sm { min-height: 38px; padding: var(--sp-2) var(--sp-4); font-size: var(--fs-sm); }
+.btn--xl { min-height: 64px; padding: var(--sp-4) var(--sp-8); font-size: var(--fs-lg); }
+
+/* tooler.com „szalag” címke: egy lekerekített sarok (pl. -80%, Szett) */
+.tag { display: inline-block; padding: 6px 14px 6px 12px; border-radius: var(--radius-tag); background: var(--c-ink-900); color: var(--c-white); font-family: var(--font-label); font-size: var(--fs-xs); font-weight: var(--fw-bold); text-transform: uppercase; letter-spacing: .08em; }
+.tag--lime { background: var(--c-lime-500); color: var(--c-ink-900); }
+.tag--cyan { background: var(--c-cyan-500); color: var(--c-ink-900); }
 
 /* ---------- 5. Header ---------- */
 .site-header { position: absolute; top: 0; left: 0; right: 0; z-index: var(--z-header); color: var(--c-white); }
@@ -125,7 +135,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* Adatlap + visszaszámláló – a kifutó 2% fölé úsztatva */
 .spec {
-  grid-column: 1 / -1; padding: var(--sp-5); border: 1px solid rgba(83, 209, 237, .45);
+  grid-column: 1 / -1; padding: var(--sp-5); border: 1px solid rgba(83, 209, 237, .45); border-radius: var(--radius-card);
   background: rgba(15, 34, 38, .82); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
   font-family: var(--font-label); font-size: var(--fs-xs);
 }
@@ -134,7 +144,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .spec__row { display: flex; justify-content: space-between; padding-block: var(--sp-2); border-bottom: 1px dashed rgba(255, 255, 255, .12); color: var(--c-ink-300); }
 .spec__row dd { color: var(--c-white); }
 .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: var(--sp-4); }
-.countdown__cell { padding: var(--sp-2) 0; text-align: center; background: rgba(0, 0, 0, .3); }
+.countdown__cell { padding: var(--sp-2) 0; text-align: center; background: rgba(0, 0, 0, .3); border-radius: var(--radius-btn); }
 .countdown__num { display: block; font-family: var(--font-giant); font-stretch: var(--stretch-giant); font-weight: 800; font-size: 1.75rem; line-height: 1; color: var(--c-white); font-variant-numeric: tabular-nums; }
 .countdown__lbl { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--c-ink-300); }
 
@@ -192,7 +202,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* ---------- 10. Jutalmak – aszimmetrikus bento ---------- */
 .rewards__head { grid-column: 1 / -1; margin-bottom: var(--sp-12); }
 @media (min-width: 900px) { .rewards__head { grid-column: 5 / span 8; text-align: right; } }
-.bento { display: grid; gap: 3px; background: rgba(83, 209, 237, .3); border: 3px solid rgba(83, 209, 237, .3); }
+.bento { display: grid; gap: 3px; background: rgba(83, 209, 237, .3); border: 3px solid rgba(83, 209, 237, .3); border-radius: var(--radius-card); overflow: hidden; }
 @media (min-width: 900px) { .bento { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: minmax(260px, auto); } }
 .tile { position: relative; overflow: hidden; padding: var(--sp-8); background: var(--c-ink-800); display: flex; flex-direction: column; justify-content: flex-end; min-height: 260px; }
 .tile h3 { position: relative; font-size: var(--fs-xl); text-transform: uppercase; line-height: 1.08; letter-spacing: -.01em; max-width: 14ch; }
@@ -248,7 +258,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .year__col:nth-child(2) .year__big, .year__col:nth-child(3) .year__big { color: transparent; -webkit-text-stroke: var(--stroke-w) var(--c-cyan-500); }
 .year__date { font-family: var(--font-label); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .12em; color: var(--c-cyan-500); margin-top: var(--sp-6); }
 .year__text { margin-top: var(--sp-2); color: var(--c-ink-300); font-size: var(--fs-sm); max-width: 28ch; }
-.year__col--goal { background: var(--c-lime-500); color: var(--c-ink-900); border-right: 0 !important; }
+.year__col--goal { background: var(--color-reward); color: var(--c-ink-900); border-right: 0 !important; }
 .year__col--goal .year__big { color: var(--c-ink-900); }
 .year__col--goal .year__date { color: var(--c-ink-900); }
 .year__col--goal .year__text { color: var(--c-ink-800); }
@@ -265,10 +275,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .voice__more blockquote { font-size: var(--fs-lg); font-weight: var(--fw-semibold); }
 
 /* ---------- 14. CTA – az egész sáv a gomb ---------- */
-.megacta { display: block; position: relative; text-decoration: none; background: var(--c-lime-500); color: var(--c-ink-900); padding-block: var(--sp-16) var(--sp-12); overflow: hidden; transition: background-color var(--dur-base); }
-.megacta:hover { background: var(--c-lime-600); }
+.megacta { display: block; position: relative; text-decoration: none; background: var(--color-action); color: var(--c-ink-900); padding-block: var(--sp-16) var(--sp-12); overflow: hidden; transition: background-color var(--dur-base); }
+.megacta:hover { background: var(--color-action-hover); }
 .megacta__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-4); font-family: var(--font-label); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .12em; }
-.megacta__word { display: flex; align-items: center; gap: .1em; margin-top: var(--sp-6); padding-top: .14em; font-family: var(--font-giant); font-stretch: var(--stretch-giant); font-weight: 800; font-size: clamp(5rem, 1rem + 19vw, 21rem); line-height: .78; text-transform: uppercase; letter-spacing: -.02em; white-space: nowrap; }
+.megacta__word { display: flex; align-items: center; gap: .1em; margin-top: var(--sp-6); padding-top: .14em; padding-bottom: .16em; font-family: var(--font-giant); font-stretch: var(--stretch-giant); font-weight: 800; font-size: clamp(5rem, 1rem + 19vw, 21rem); line-height: .78; text-transform: uppercase; letter-spacing: -.02em; white-space: nowrap; }
 .megacta__word svg { flex: none; width: .7em; height: .7em; stroke-width: 2.2; transition: transform var(--dur-slow) var(--ease-out); }
 .megacta:hover .megacta__word svg { transform: translateX(.15em) rotate(-8deg); }
 .megacta__sub { margin-top: var(--sp-6); font-family: var(--font-display); font-weight: var(--fw-bold); font-size: var(--fs-lg); max-width: 40ch; }
@@ -300,7 +310,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .stamp {
   position: absolute; z-index: 2; right: var(--gutter); top: calc(var(--section-y) - var(--sp-6));
   display: grid; place-items: center; text-align: center; width: 190px; height: 190px; border-radius: 50%;
-  background: var(--c-lime-500); color: var(--c-ink-900); border: 3px solid var(--c-ink-900); box-shadow: 6px 6px 0 var(--c-ink-900);
+  background: var(--c-lime-500); color: var(--c-ink-900); border: 3px solid var(--c-ink-900); box-shadow: 0 18px 40px -18px rgba(15, 34, 38, .6);
   transform: rotate(-12deg); font-family: var(--font-label); font-size: 11px; text-transform: uppercase; letter-spacing: .12em; line-height: 1.3;
 }
 .stamp strong { display: block; font-family: var(--font-giant); font-stretch: var(--stretch-giant); font-weight: 800; font-size: 2.6rem; letter-spacing: 0; line-height: .9; margin-block: 4px; }
@@ -349,7 +359,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .sticky-cta {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-sticky-cta);
   display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--gutter) calc(var(--sp-3) + env(safe-area-inset-bottom));
-  background: var(--c-ink-900); border-top: 2px solid var(--c-lime-500); color: var(--c-white);
+  background: var(--c-ink-900); border-top: 2px solid var(--c-cyan-500); color: var(--c-white);
   transform: translateY(110%); transition: transform var(--dur-base) var(--ease-out);
 }
 .sticky-cta.is-visible { transform: translateY(0); }

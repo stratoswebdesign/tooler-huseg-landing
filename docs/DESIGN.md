@@ -1,5 +1,15 @@
 # Design döntések – „Precíziós” vonal
 
+## Gombok és formák: a tooler.com arculatából (2026-12-09)
+
+A tooler.com gombjai (`.btn-tooler-primary`): világoskék (#58D2ED) kitöltés, 7 px sarok, Open Sans, kisbetűs felirat, árnyék nélkül; hoverre sötétebb kék (#35C9E9). Kártyák 15 px sarokkal, a kedvezménycímkék „szalag” formájúak (egy lekerekített sarok).
+
+- Minden gomb és az egész sávos „Lépj be” CTA világoskék lett (korábban lime, kemény eltolt árnyékkal).
+- Felirat: sötét ink-900 a fehér helyett, mert a fehér a világoskéken 1,8:1 – nem akadálymentes; a sötét 10:1.
+- Hover: #35C9E9 + enyhe emelés és kék fény.
+- Sarkok: gomb 7 px, bento/adatlap 15 px, új `.tag` szalagcímke (`border-radius: 0 0 15px 0`).
+- A lime zöld szerepe: jutalom és cél (2% fődíj, idővonal célja, futószalag, határidő-bélyegző).
+
 ## Tipográfia: a TOOLER arculatából (2026-12-09)
 
 A tooler.com egyetlen betűcsaládot használ: **Open Sans** (400 folyószöveg, 600 menü/gomb/címke, 800 kiemelés), a fejlécben és a menüben nagybetűs, ritkított SemiBold címkékkel („SZERSZÁMOK & AKCIÓK”), a kategóriacímek cyan színnel. Ezt hoztuk át, a v2 merész kompozícióját megtartva:
