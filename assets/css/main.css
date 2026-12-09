@@ -525,3 +525,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .about__facts div:nth-child(odd) { padding-left: 0; }
   .fact__ic, .about__facts div:nth-child(odd) .fact__ic { position: static; display: block; width: 26px; height: 26px; margin-bottom: var(--sp-3); }
 }
+
+/* ---------- 30. Hero cím: három, térközzel tagolt blokk; az utolsó dőlt ---------- */
+.hero h1 .l2 { margin-top: .32em; }
+.hero h1 .l3 { margin-top: .32em; font-style: italic; letter-spacing: -.02em; }
+@media (min-width: 900px) { .hero h1 { position: relative; top: -3vh; } }
