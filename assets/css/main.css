@@ -393,3 +393,50 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .hero__lead { font-size: var(--fs-sm); line-height: 1.5; }
   .hero__cta .btn--xl { min-height: 56px; font-size: var(--fs-base); }
 }
+
+/* ---------- 24. Valódi fotók (forrás: assets/img/photos/FORRASOK.md) ---------- */
+/* Hero: megmunkálás-fotó, sötét átmenettel – a szöveg kontrasztja megmarad */
+.hero { background-color: var(--c-ink-800); }
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(23, 48, 54, .97) 0%, rgba(23, 48, 54, .9) 45%, rgba(23, 48, 54, .72) 100%),
+    url("../img/photos/hero-megmunkalas-1920.webp") center / cover no-repeat;
+}
+@media (max-width: 899px) {
+  .hero::before { background: linear-gradient(180deg, rgba(23, 48, 54, .94), rgba(23, 48, 54, .9)), url("../img/photos/hero-megmunkalas-960.webp") center / cover no-repeat; }
+}
+.hero__ultra { display: none; }
+
+/* Jutalom-csempék fotóval */
+.tile--photo { isolation: isolate; }
+.tile--photo .tile__img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-slow) var(--ease-out); }
+.tile--photo::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(15, 34, 38, .35) 0%, rgba(15, 34, 38, .88) 58%, rgba(15, 34, 38, .96) 100%); }
+.tile--photo:hover .tile__img { transform: scale(1.04); }
+.tile--photo p { color: var(--c-ink-200); }
+.tile__num { position: absolute; top: var(--sp-6); right: var(--sp-6); font-family: var(--font-label); font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: .14em; color: var(--c-cyan-500); }
+.tile--wide.tile--photo::before { background: linear-gradient(90deg, rgba(15, 34, 38, .96) 0%, rgba(15, 34, 38, .85) 50%, rgba(15, 34, 38, .25) 100%); }
+@media (max-width: 899px) { .tile--wide.tile--photo::before { background: linear-gradient(180deg, rgba(15, 34, 38, .4), rgba(15, 34, 38, .95) 60%); } .tile--photo { min-height: 320px; } }
+
+/* Hogyan működik: széles fotósáv */
+.how__photo { margin-top: var(--section-y); }
+.how__photo img { width: 100%; aspect-ratio: 12 / 5; object-fit: cover; border-radius: var(--radius-card); }
+@media (max-width: 719px) { .how__photo img { aspect-ratio: 4 / 3; } }
+
+/* Rólunk: csapatfotó */
+.about__photo { position: relative; grid-column: 1 / -1; margin-bottom: var(--sp-10); }
+.about__photo img { width: 100%; height: auto; border-radius: var(--radius-card); }
+.about__photo figcaption { margin-top: var(--sp-3); font-family: var(--font-label); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .12em; color: var(--c-ink-300); }
+@media (min-width: 900px) {
+  .about__photo { grid-column: 1 / span 6; grid-row: 1; align-self: center; margin-bottom: 0; }
+  .about__body { grid-row: 1; }
+}
+
+/* Záró: esztergálás-fotó a háttérben */
+.final::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(23, 48, 54, .96) 0%, rgba(23, 48, 54, .88) 55%, rgba(23, 48, 54, .7) 100%), url("../img/photos/final-esztergalas-1920.webp") center / cover no-repeat;
+}
+@media (max-width: 899px) { .final::before { background: linear-gradient(180deg, rgba(23, 48, 54, .93), rgba(23, 48, 54, .9)), url("../img/photos/final-esztergalas-960.webp") center / cover no-repeat; } }
+.final .wrap { position: relative; }
+.final__ghost { display: none; }

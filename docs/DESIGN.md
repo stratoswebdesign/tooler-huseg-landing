@@ -1,5 +1,9 @@
 # Design döntések – „Precíziós” vonal
 
+## Valódi fotók (2026-12-09)
+
+A grantool.hu szerszám- és megmunkálásfotói, valamint a régi hűségoldal csapatfotója került be: hero és záró háttér (sötét átmenettel, a szöveg kontrasztja megmarad), fotós jutalom-csempék, satu-fotósáv a „Hogyan működik” alatt, csapatfotó a „Rólunk” szekcióban. A kifutó „2%” háttérszámok kikerültek. Források: `assets/img/photos/FORRASOK.md`.
+
 ## Letisztított hero (2026-12-09, késő este)
 
 Artúr kérésére: kikerült a fejléc „Csatlakozom” gombja, a H1 fölötti „Nyitva a jelentkezés / Határidő” sor, az adatlap-kártya (HP-27, v1, visszaszámláló), a függőleges margócímkék, és mindenhonnan a „0 Ft belépési díj” (magától értetődő). A ferde zöld futószalag teljesen kikerült. Új hero-rend desktopon: cím balra, bevezető jobbra fent, a két gomb jobbra lent (a heróban, nem a fejlécben). Mobilon: cím → bevezető → gomb.
