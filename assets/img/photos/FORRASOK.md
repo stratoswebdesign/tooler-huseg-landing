@@ -13,3 +13,4 @@ Minden kép a Megrendelő (GranTOOL Kft. / TOOLER) saját felületeiről szárma
 | final-esztergalas-1920/960.webp | Záró szekció háttér | https://www.grantool.hu/assets/img/content/rolunk_1920x800.jpg |
 
 A GranTOOL Facebook-oldaláról nem töltöttünk le képet (bejelentkezés kell hozzá). Ha onnan friss csapat- vagy rendezvényfotót szeretnétek, töltsétek fel ide, és cseréljük.
+| ../grantool-logo-20ev.jpg | Rólunk – csoportkép felirata | https://www.grantool.hu/assets/img/logo/logo-1.jpg (a grantool.hu fejléce, 200×45, az elérhető legnagyobb méret) |
