@@ -534,3 +534,14 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* ---------- 31. Ünnepi TOOLER-logó (hó + mikulássapka). Ünnepek után: index.html-ben a két <img> vissza tooler-logo.svg-re (width 132, height 15), a --xmas osztály törölhető. ---------- */
 .brand__logo--xmas { height: 29px; margin: -9.4px 0 -4.7px -9px; overflow: visible; }
 @media (min-width: 720px) { .brand__logo--xmas { height: 35px; margin: -11.2px 0 -5.7px -10.8px; } }
+
+/* ---------- 32. Nagy gombok mobilon: a felirat egy sorban marad (nyíllal együtt) ---------- */
+@media (max-width: 599px) {
+  .btn--xl { white-space: nowrap; padding-inline: var(--sp-5); font-size: var(--fs-base); gap: var(--sp-2); }
+}
+@media (max-width: 379px) {
+  .btn--xl { padding-inline: var(--sp-4); font-size: .9375rem; }
+}
+@media (min-width: 600px) { .btn--xl { white-space: nowrap; } }
+@media (min-width: 900px) and (max-width: 1179px) { .final__row p { grid-column: 1 / span 6; } .final__row .btn-wrap { grid-column: 7 / span 6; } }
+.btn svg { flex-shrink: 0; }
