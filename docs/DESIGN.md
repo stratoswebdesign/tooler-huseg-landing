@@ -131,3 +131,6 @@ A fogaskerekes/kör alakú határidő-bélyegzőt Artúr elvetette. Helyette a F
 
 ## Ünnepi logó (2026-12-09)
 Fejlécben és footerben a `tooler-logo-karacsony.svg` (hósapka a betűkön + mikulássapka a T-n). Visszaállítás ünnepek után: index.html két `<img class="brand__logo brand__logo--xmas">` elemében `src` vissza `tooler-logo.svg`-re, `width="132" height="15"`, a `--xmas` osztály törölhető.
+
+## Kedvezmény-fókusz (2026-12-11, Artúr)
+Az oldal lényege a tagsággal járó összes kedvezmény. Hero: „Ennyi jár egy tagsággal” sáv (~24 tagi ajánlat és kupon/év [data-todo], 3 ajándék, 2% bónusz, 12 hó szakértői segítség) lime „+” jelekkel összeadva; mobilon 2×2, és a hero bevezetője rejtve, hogy a CTA görgetés nélkül látsszon. Ugyanez a sáv a záró kártyán; a Jutalmak és a Feltételek szekció bevezető mondata ugyanerre a négy kedvezményre utal vissza.
